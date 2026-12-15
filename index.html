@@ -2210,7 +2210,22 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       <button id="patchnotes-close" class="notepad-close" type="button" aria-label="Fermer">✕</button>
     </div>
     <div class="notepad-body">
-      <h3>Patch v0.20</h3>
+      <h3>Patch v0.21</h3>
+      <ul>
+        <li><b>Sortie Officielle du Dédale !</b>
+          <ul>
+            <li>7 Profondeurs, 7 zones, 14 familles de monstres.</li>
+            <li>Breloques, Sorts, Cubes, etc.</li>
+            <li>Sorts et Breloques de Boss.</li>
+            <li>Ensembles.</li>
+            <li>Mécaniques uniques et complexes.</li>
+            <li>Drops Rares.</li>
+            <li>Médailles en fin de run.</li>
+            <li>Amusez-vous !</li>
+          </ul>
+        </li>
+      </ul>
+      <h3>Précédemment : Patch v0.20</h3>
       <ul>
         <li><b>Les Figurines débarquent !</b>
           <ul>
@@ -2227,7 +2242,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
           </ul>
         </li>
       </ul>
-      <h3>Précédemment : Patch v0.19</h3>
+      <h3>Patch v0.19</h3>
       <ul>
         <li><b>Dédale :</b>
           <ul>
@@ -6227,7 +6242,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     minotoboule: {
       type: 'boss', rarity: 'mythique', packOnly: 'nowel', name: 'Minotoboule de Nowel', shortName: 'Minotoboule', cost: 8, hp: 164, at: 12, image: 'img/minotoboule.png',
       passives: [
-        { name: 'Cadaube', type: 'spawn', token: 'cadob', realCard: true, every: 999, first: 1, count: 4, keepPassive: true,
+        { name: 'Cadaube', type: 'spawn', token: 'cadob', realCard: true, overLimit: true, every: 999, first: 1, count: 4, keepPassive: true,
           text: 'Invoque 4 Cadob\u2019 (dépasse la limite du board), une seule fois.' },
         { name: 'Emballage', type: 'emballage', token: 'cadob',
           text: 'Invoque un Cadob\u2019 quand un ennemi meurt (dépasse la limite du board).' },
@@ -6253,7 +6268,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     demi_papa_nowel: {
       type: 'monster', rarity: 'legendaire', token: true, nowel: true, name: 'Demi Papa Nowel', shortName: 'Demi Papa Nowel', cost: 0, hp: 55, at: 4, image: 'img/demi-papa-nowel.png',
-      passive: { name: 'Nowel ?', type: 'spawn', token: 'cadob', realCard: true, every: 1, first: 1, keepPassive: true,
+      passive: { name: 'Nowel ?', type: 'spawn', token: 'cadob', realCard: true, overLimit: true, every: 1, first: 1, keepPassive: true,
         text: 'Invoque un Cadob\u2019 par tour (dépasse la limite du board).' },
       actions: [
         { name: 'Grosse Languette', kind: 'attack', target: 'enemy',
@@ -6424,7 +6439,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     shinlarve: {
       type: 'boss', rarity: 'epique', name: 'Shin Larve', shortName: 'Shin Larve', cost: 4, hp: 79, at: 2, image: 'img/shinlarve.png',
       passives: [
-        { name: 'Pondeuse', type: 'spawn', every: 1, token: 'larvejeton', max: 4,
+        { name: 'Pondeuse', type: 'spawn', every: 1, token: 'larvejeton', overLimit: true, max: 4,
           text: 'Invoque 1 Larve par tour (au-delà de la limite du board). 4 Larves maximum sur le terrain.' },
         { name: 'Enlisement', type: 'enlisement', min: 1, max: 3, every: 2,
           text: 'Un tour sur deux, au début de votre tour, retire 1 à 3 PA à chaque Joueur ennemi (chaque PA peut être esquivé ; jamais sous 2 PA).' },
@@ -6980,7 +6995,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Bwariok : Rare du Booster du Dédale (5 PA). Menace Grandissante = +1 PM et +120 % de l'AT (infini) à chaque fin de tour sans avoir blessé d'ennemi, retirés dès qu'il retire des PV ; Bwarrior = +20 % CC à lui et ses alliés (2 tours, relance 3). */
     bwariok: {
-      type: 'monster', rarity: 'rare', name: 'Bwariok', shortName: 'Bwariok', cost: 5, hp: 48, at: 7, image: 'img/bwariok.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Bwariok', shortName: 'Bwariok', cost: 5, hp: 48, at: 7, image: 'img/bwariok.png',
       passives: [
         { name: 'Menace Grandissante', type: 'menace', pm: 1, atPct: 120,
           text: 'En fin de tour, s’il n’a pas blessé d’ennemi pendant son tour (retirer des PV avec des dégâts directs) : cumule +1 PM et +120 % d’AT (infini). Les effets cumulés sont retirés dès qu’il retire des PV.' },
@@ -6996,7 +7011,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     /* Krâradia : Rare du Booster du Dédale (4 PA). Menace Grandissante (comme Bwariok) ; Radikal = échange de place avec un allié au hasard, bouclier de 40 % des PV Max pour les deux (2 tours), relance 5 ; Tir Dévastateur = pousse la cible de 2 cases et s'auto-pousse de 4 ; Rafale Diabolique = 80 % de l'AT à la cible et à tous ses alliés. */
     /* Prokzébuth : Rare du Booster du Dédale (3 PA). Menace Grandissante (comme Krâradia) ; Embrochement Meurtrier = 110 % de l'AT, −3 PA si la cible est le Joueur. */
     prokzebuth: {
-      type: 'monster', rarity: 'rare', name: 'Prokzébuth', shortName: 'Prokzébuth', cost: 3, hp: 26, at: 5, image: 'img/prokzebuth.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Prokzébuth', shortName: 'Prokzébuth', cost: 3, hp: 26, at: 5, image: 'img/prokzebuth.png',
       passives: [
         { name: 'Menace Grandissante', type: 'menace', pm: 1, atPct: 120,
           text: 'En fin de tour, s’il n’a pas blessé d’ennemi pendant son tour (retirer des PV avec des dégâts directs) : cumule +1 PM et +120 % d’AT (infini). Les effets cumulés sont retirés dès qu’il retire des PV.' },
@@ -7009,7 +7024,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Eninferno : Rare du Booster du Dédale (4 PA). Menace Grandissante ; Murmure des Lamentations = 80 % de l'AT à la cible et à ses voisins, −2 AT (2 tours) à chacun ; Rumeur Inquiétante = soigne un allié de 9 PV. */
     eninferno: {
-      type: 'monster', rarity: 'rare', name: 'Eninferno', shortName: 'Eninferno', cost: 4, hp: 36, at: 4, image: 'img/eninferno.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Eninferno', shortName: 'Eninferno', cost: 4, hp: 36, at: 4, image: 'img/eninferno.png',
       passives: [
         { name: 'Menace Grandissante', type: 'menace', pm: 1, atPct: 120,
           text: 'En fin de tour, s’il n’a pas blessé d’ennemi pendant son tour (retirer des PV avec des dégâts directs) : cumule +1 PM et +120 % d’AT (infini). Les effets cumulés sont retirés dès qu’il retire des PV.' },
@@ -7025,7 +7040,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Brutasmodan : Rare du Booster du Dédale (5 PA). Tourment Cauchemardesque = +2 DO permanents (20 max) après une attaque, 2 fois par tour max ; Ruade Brutale = s'aligne en face de la cible (se déplace sur son board) puis 80 % de l'AT ; Uppercut Abyssal = 50 % + 50 % de l'AT (relance 2). */
     brutasmodan: {
-      type: 'monster', rarity: 'rare', name: 'Brutasmodan', shortName: 'Brutasmodan', cost: 5, hp: 44, at: 3, image: 'img/brutasmodan.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Brutasmodan', shortName: 'Brutasmodan', cost: 5, hp: 44, at: 3, image: 'img/brutasmodan.png',
       passives: [
         { name: 'Tourment Cauchemardesque', type: 'tourment', amount: 2, cap: 20, perTurn: 2,
           text: 'Après une attaque, gagne +2 DO (sans limite de durée, 20 DO max). 2 fois par tour maximum.' },
@@ -7041,7 +7056,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Diabélial : Épique du Booster du Dédale (3 PA). Tourment Cauchemardesque (comme Brutasmodan) ; Tissu de Mensonges = 100 % de l'AT et vol de 1 AT (2 tours). */
     diabelial: {
-      type: 'monster', rarity: 'epique', name: 'Diabélial', shortName: 'Diabélial', cost: 3, hp: 23, at: 3, image: 'img/diabelial.png',
+      type: 'monster', rarity: 'epique', packOnly: 'dedale', name: 'Diabélial', shortName: 'Diabélial', cost: 3, hp: 23, at: 3, image: 'img/diabelial.png',
       passives: [
         { name: 'Tourment Cauchemardesque', type: 'tourment', amount: 2, cap: 20, perTurn: 2,
           text: 'Après une attaque, gagne +2 DO (sans limite de durée, 20 DO max). 2 fois par tour maximum.' },
@@ -7054,7 +7069,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Typhomet : Rare du Booster du Dédale (4 PA). Tourment Cauchemardesque ; Résistance du Tartare = s'active seule : 2 tours de +2 PA pour le propriétaire, puis 2 tours où il prend à leur place les dégâts (hors poison) des alliés adjacents (relance 4) ; Faux-Ouragan = 60 % de l'AT à 2 ennemis au choix. */
     typhomet: {
-      type: 'monster', rarity: 'rare', name: 'Typhomet', shortName: 'Typhomet', cost: 4, hp: 42, at: 2, image: 'img/typhomet.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Typhomet', shortName: 'Typhomet', cost: 4, hp: 42, at: 2, image: 'img/typhomet.png',
       passives: [
         { name: 'Tourment Cauchemardesque', type: 'tourment', amount: 2, cap: 20, perTurn: 2,
           text: 'Après une attaque, gagne +2 DO (sans limite de durée, 20 DO max). 2 fois par tour maximum.' },
@@ -7069,7 +7084,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Démoloch : Épique du Booster du Dédale (2 PA). Tourment Cauchemardesque ; Appétit Infernal = 50 % de l'AT à l'ennemi et récupère 40 % des dégâts infligés, OU soigne un allié ciblé de 3 PV ; se lance 2 fois de base. */
     demoloch: {
-      type: 'monster', rarity: 'epique', name: 'Démoloch', shortName: 'Démoloch', cost: 2, hp: 14, at: 1, image: 'img/demoloch.png',
+      type: 'monster', rarity: 'epique', packOnly: 'dedale', name: 'Démoloch', shortName: 'Démoloch', cost: 2, hp: 14, at: 1, image: 'img/demoloch.png',
       passives: [
         { name: 'Tourment Cauchemardesque', type: 'tourment', amount: 2, cap: 20, perTurn: 2,
           text: 'Après une attaque, gagne +2 DO (sans limite de durée, 20 DO max). 2 fois par tour maximum.' },
@@ -7082,7 +7097,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Malephisto : Rare du Booster du Dédale (4 PA). Tourment Cauchemardesque ; Prison de Haine = 1 tour sur 2, marque une case au hasard du board adverse ; un ennemi qui passe dessus ou y termine son tour libère la marque, subit 100 % de l'AT et devient indéplaçable (2 tours) ; Fausse Tragédie = 110 % de l'AT, récupère 30 % des dégâts. */
     malephisto: {
-      type: 'monster', rarity: 'rare', name: 'Malephisto', shortName: 'Malephisto', cost: 4, hp: 34, at: 3, image: 'img/malephisto.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Malephisto', shortName: 'Malephisto', cost: 4, hp: 34, at: 3, image: 'img/malephisto.png',
       passives: [
         { name: 'Tourment Cauchemardesque', type: 'tourment', amount: 2, cap: 20, perTurn: 2,
           text: 'Après une attaque, gagne +2 DO (sans limite de durée, 20 DO max). 2 fois par tour maximum.' },
@@ -7111,7 +7126,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     kraradia: {
-      type: 'monster', rarity: 'rare', name: 'Krâradia', shortName: 'Krâradia', cost: 4, hp: 29, at: 6, image: 'img/kraradia.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Krâradia', shortName: 'Krâradia', cost: 4, hp: 29, at: 6, image: 'img/kraradia.png',
       passives: [
         { name: 'Menace Grandissante', type: 'menace', pm: 1, atPct: 120,
           text: 'En fin de tour, s’il n’a pas blessé d’ennemi pendant son tour (retirer des PV avec des dégâts directs) : cumule +1 PM et +120 % d’AT (infini). Les effets cumulés sont retirés dès qu’il retire des PV.' },
@@ -7129,7 +7144,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Bélilith : Épique du Booster du Dédale (4 PA). Menace Grandissante (comme Bwariok) ; Compression Furieuse = déplacements subis −2 cases et +3 AT (2 tours, relance 4) ; Rétorquation = 50 % de l'AT aux attaquants alignés/adjacents (1 tour, relance 2) ; Exaltation Terrifiante = 120 % de l'AT et −1 PM sur un ennemi adjacent ; Plongeon Tourmenté = bondit sur la case voulue du board ennemi (décale l'occupant), +2 AT. */
     belilith: {
-      type: 'monster', rarity: 'epique', name: 'Bélilith', shortName: 'Bélilith', cost: 4, hp: 32, at: 5, image: 'img/belilith.png',
+      type: 'monster', rarity: 'epique', packOnly: 'dedale', name: 'Bélilith', shortName: 'Bélilith', cost: 4, hp: 32, at: 5, image: 'img/belilith.png',
       passives: [
         { name: 'Menace Grandissante', type: 'menace', pm: 1, atPct: 120,
           text: 'En fin de tour, s’il n’a pas blessé d’ennemi pendant son tour (retirer des PV avec des dégâts directs) : cumule +1 PM et +120 % d’AT (infini). Les effets cumulés sont retirés dès qu’il retire des PV.' },
@@ -7161,7 +7176,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     /* Sapik : Boss Épique du Booster de Nowel (6 PA, introuvable ailleurs). Mon beau Sapin~ = 1 Pokipik invoqué par tour hors limite du board (4 Pokipik max) ; Roi des Forêts !~ = 120 % de l'AT et +1 AT (1 tour) à tous les alliés. */
     sapik: {
       type: 'boss', rarity: 'epique', packOnly: 'nowel', name: 'Sapik', shortName: 'Sapik', cost: 6, hp: 128, at: 4, image: 'img/sapik.png',
-      passive: { name: 'Mon beau Sapin~', type: 'spawn', first: 1, every: 1, token: 'pokipik', realCard: true, max: 4,
+      passive: { name: 'Mon beau Sapin~', type: 'spawn', first: 1, every: 1, token: 'pokipik', realCard: true, overLimit: true, max: 4,
         text: 'Invoque 1 Pokipik par tour (dépasse la limite du board). 4 Pokipik maximum sur le terrain.' },
       actions: [
         { name: 'Roi des Forêts !~', kind: 'attack', target: 'enemy',
@@ -7340,7 +7355,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* ---------------- Les Doas (monstres Communs) ---------------- */
     pikdoa: {
-      type: 'monster', rarity: 'commune', name: 'Pikdoa', shortName: 'Pikdoa', cost: 3, hp: 23, at: 5, image: 'img/pikdoa.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Pikdoa', shortName: 'Pikdoa', cost: 3, hp: 23, at: 5, image: 'img/pikdoa.png',
       actions: [
         { name: 'Piochdoa', kind: 'attack', target: 'enemyMonster',
           text: 'Inflige 90 % de l’AT à la cible et lui vole 1 DO (2 tours).',
@@ -7348,7 +7363,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     sherpoa: {
-      type: 'monster', rarity: 'commune', name: 'Sherpoa', shortName: 'Sherpoa', cost: 4, hp: 38, at: 4, image: 'img/sherpoa.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Sherpoa', shortName: 'Sherpoa', cost: 4, hp: 38, at: 4, image: 'img/sherpoa.png',
       actions: [
         { name: 'Kayass', kind: 'attack', target: 'enemyMonster',
           text: 'Inflige 80 % de l’AT à la cible et lui retire 2 PM (1 tour).',
@@ -7356,7 +7371,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     douzdoa: {
-      type: 'monster', rarity: 'commune', name: 'Douzdoa', shortName: 'Douzdoa', cost: 4, hp: 33, at: 6, image: 'img/douzdoa.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Douzdoa', shortName: 'Douzdoa', cost: 4, hp: 33, at: 6, image: 'img/douzdoa.png',
       actions: [
         { name: 'Kinzdoa', kind: 'attack', target: 'enemy',
           text: 'Inflige 125 % de l’AT à la cible.',
@@ -7367,7 +7382,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     martoa: {
-      type: 'monster', rarity: 'commune', name: 'Martoa', shortName: 'Martoa', cost: 3, hp: 21, at: 6, image: 'img/martoa.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Martoa', shortName: 'Martoa', cost: 3, hp: 21, at: 6, image: 'img/martoa.png',
       actions: [
         { name: 'Marrons-nous', kind: 'attack', target: 'enemyMonster',
           text: 'Inflige 80 % de l’AT à la cible et aux cibles adjacentes, puis pousse la cible initiale de 4 cases.',
@@ -7377,7 +7392,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     /* ---------------- Booster du Dédale : Phorreurs et Balafrousse ---------------- */
     /* Balafrousse : Légendaire. Cheating = fenêtre « vent » (riposte) avec dégâts en retour (hitPct). */
     balafrousse: {
-      type: 'monster', rarity: 'legendaire', name: 'Balafrousse', shortName: 'Balafrousse', cost: 5, hp: 41, at: 7, image: 'img/balafrousse.png',
+      type: 'monster', rarity: 'legendaire', packOnly: 'dedale', name: 'Balafrousse', shortName: 'Balafrousse', cost: 5, hp: 41, at: 7, image: 'img/balafrousse.png',
       passive: { name: 'Cheating', type: 'vent', dopou: 0, turns: 3, cooldown: 4, cases: 2, hitPct: 40, pm: 2, pmTurns: 2,
         text: 'Pendant 3 tours (dès son arrivée), chaque ligne de dégâts subie repousse l’attaquant de 2 cases, lui inflige 40 % de l’AT et donne +2 PM (2 tours, cumulable) à Balafrousse. Relance : 4 tours.' },
       actions: [
@@ -7388,7 +7403,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Dawaj : Rare du Booster du Dédale. Faim du Monde = malus (-1 PM, -1 AT, +50 % soins reçus) levé 2 tours au premier soin reçu, relance de désactivation 3 tours. */
     dawaj: {
-      type: 'monster', rarity: 'rare', name: 'Dawaj', shortName: 'Dawaj', cost: 2, hp: 14, at: 2, image: 'img/dawaj.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Dawaj', shortName: 'Dawaj', cost: 2, hp: 14, at: 2, image: 'img/dawaj.png',
       passive: { name: 'Faim du Monde', type: 'faim', pm: -1, at: -1, heal: 50, offTurns: 2, cooldown: 3,
         text: '-1 PM, -1 AT et +50 % de soins reçus (vol de vie compris) (infini). Le passif se désactive au premier soin reçu (vol de vie compris) pendant 2 tours ; impossible de le désactiver à nouveau pendant 3 tours.' },
       actions: [
@@ -7399,7 +7414,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Désosseur et Férailleur : Communs du Booster du Dédale, famille des Miséreux (Faim du Monde comme Dawaj). */
     desosseur: {
-      type: 'monster', rarity: 'commune', name: 'Désosseur', shortName: 'Désosseur', cost: 4, hp: 32, at: 6, image: 'img/desosseur.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Désosseur', shortName: 'Désosseur', cost: 4, hp: 32, at: 6, image: 'img/desosseur.png',
       passive: { name: 'Faim du Monde', type: 'faim', pm: -1, at: -1, heal: 50, offTurns: 2, cooldown: 3,
         text: '-1 PM, -1 AT et +50 % de soins reçus (vol de vie compris) (infini). Le passif se désactive au premier soin reçu (vol de vie compris) pendant 2 tours ; impossible de le désactiver à nouveau pendant 3 tours.' },
       actions: [
@@ -7409,7 +7424,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     ferailleur: {
-      type: 'monster', rarity: 'commune', name: 'Férailleur', shortName: 'Férailleur', cost: 3, hp: 21, at: 3, image: 'img/ferailleur.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Férailleur', shortName: 'Férailleur', cost: 3, hp: 21, at: 3, image: 'img/ferailleur.png',
       passive: { name: 'Faim du Monde', type: 'faim', pm: -1, at: -1, heal: 50, offTurns: 2, cooldown: 3,
         text: '-1 PM, -1 AT et +50 % de soins reçus (vol de vie compris) (infini). Le passif se désactive au premier soin reçu (vol de vie compris) pendant 2 tours ; impossible de le désactiver à nouveau pendant 3 tours.' },
       actions: [
@@ -7423,7 +7438,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Écaptif : Commun du Booster du Dédale, famille des Miséreux. Mégalérien = fenêtre auto (+2 PM, +50 % DF) pour lui et ses alliés adjacents, relance 4 tours. */
     ecaptif: {
-      type: 'monster', rarity: 'commune', name: 'Écaptif', shortName: 'Écaptif', cost: 4, hp: 33, at: 6, image: 'img/ecaptif.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Écaptif', shortName: 'Écaptif', cost: 4, hp: 33, at: 6, image: 'img/ecaptif.png',
       passives: [
         { name: 'Faim du Monde', type: 'faim', pm: -1, at: -1, heal: 50, offTurns: 2, cooldown: 3,
           text: '-1 PM, -1 AT et +50 % de soins reçus (vol de vie compris) (infini). Le passif se désactive au premier soin reçu (vol de vie compris) pendant 2 tours ; impossible de le désactiver à nouveau pendant 3 tours.' },
@@ -7438,7 +7453,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Lucrane : Rare du Booster du Dédale. Carapace Gardée = renvoi 30 % des dégâts de chaque ligne subie + poison cumulable (3/tour, 2 tours) à l'attaquant. */
     lucrane: {
-      type: 'monster', rarity: 'rare', name: 'Lucrane', shortName: 'Lucrane', cost: 4, hp: 37, at: 3, image: 'img/lucrane.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Lucrane', shortName: 'Lucrane', cost: 4, hp: 37, at: 3, image: 'img/lucrane.png',
       passive: { name: 'Carapace Gardée', type: 'renvoi', pct: 30, poison: { amount: 3, turns: 2 },
         text: 'Quand il subit une attaque : pour chaque ligne de dégâts, renvoie 30 % des dégâts à l’attaquant et lui applique un poison cumulable de 3 dégâts par tour pendant 2 tours.' },
       actions: [
@@ -7449,7 +7464,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Krèvladal : Épique du Booster du Dédale, famille des Miséreux (Faim du Monde comme Dawaj). */
     krevladal: {
-      type: 'monster', rarity: 'epique', name: 'Krèvladal', shortName: 'Krèvladal', cost: 3, hp: 26, at: 6, image: 'img/krevladal.png',
+      type: 'monster', rarity: 'epique', packOnly: 'dedale', name: 'Krèvladal', shortName: 'Krèvladal', cost: 3, hp: 26, at: 6, image: 'img/krevladal.png',
       passive: { name: 'Faim du Monde', type: 'faim', pm: -1, at: -1, heal: 50, offTurns: 2, cooldown: 3,
         text: '-1 PM, -1 AT et +50 % de soins reçus (vol de vie compris) (infini). Le passif se désactive au premier soin reçu (vol de vie compris) pendant 2 tours ; impossible de le désactiver à nouveau pendant 3 tours.' },
       actions: [
@@ -7459,13 +7474,13 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     phozami: {
-      type: 'monster', rarity: 'commune', name: 'Phozami', shortName: 'Phozami', cost: 4, hp: 32, at: 8, image: 'img/phozami.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Phozami', shortName: 'Phozami', cost: 4, hp: 32, at: 8, image: 'img/phozami.png',
       passive: { name: 'Faux Ami', type: 'pmBonus', amount: 2, pmHitPct: 30,
         text: '+2 PM (infini). Utiliser un PM inflige 30 % de l’AT à tous les ennemis.' },
       actions: [],
     },
     perephorreur: {
-      type: 'monster', rarity: 'commune', name: 'Père Phorreur', shortName: 'Père Phorreur', cost: 4, hp: 36, at: 4, image: 'img/pere-phorreur.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Père Phorreur', shortName: 'Père Phorreur', cost: 4, hp: 36, at: 4, image: 'img/pere-phorreur.png',
       actions: [
         { name: 'Raconter une histoire', kind: 'attack', target: 'enemy',
           text: 'Applique 15 % d’érosion (2 tours) et inflige 100 % de l’AT.',
@@ -7476,7 +7491,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     phorreveur: {
-      type: 'monster', rarity: 'commune', name: 'Phorreveur', shortName: 'Phorreveur', cost: 2, hp: 12, at: 0, image: 'img/phorreveur.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Phorreveur', shortName: 'Phorreveur', cost: 2, hp: 12, at: 0, image: 'img/phorreveur.png',
       actions: [
         { name: 'Protection Enfantile', kind: 'attack', target: 'enemy',
           text: 'Inflige 100 % de l’AT et pousse la cible de 4 cases si c’est un monstre.',
@@ -7487,7 +7502,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     mereveilleuse: {
-      type: 'monster', rarity: 'commune', name: 'Mère Veilleuse', shortName: 'Mère Veilleuse', cost: 4, hp: 32, at: 3, image: 'img/mere-veilleuse.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Mère Veilleuse', shortName: 'Mère Veilleuse', cost: 4, hp: 32, at: 3, image: 'img/mere-veilleuse.png',
       actions: [
         { name: 'Veilleuse', kind: 'attack', target: 'enemy',
           text: 'Inflige 100 % de l’AT et pousse de 5 cases.',
@@ -7498,7 +7513,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     lumoa: {
-      type: 'monster', rarity: 'commune', name: 'Lumoa', shortName: 'Lumoa', cost: 3, hp: 18, at: 4, image: 'img/lumoa.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Lumoa', shortName: 'Lumoa', cost: 3, hp: 18, at: 4, image: 'img/lumoa.png',
       actions: [
         { name: 'Lumax', kind: 'attack', target: 'enemyMonster',
           text: 'Inflige 100 % de l’AT et empêche la cible de taper le Joueur pendant 2 tours ; ensuite, elle peut taper directement le Joueur pendant 2 tours.',
@@ -8192,7 +8207,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Bavdur et Tambourreau : Communs du Booster du Dédale. */
     bavdur: {
-      type: 'monster', rarity: 'commune', name: 'Bavdur', shortName: 'Bavdur', cost: 1, hp: 9, at: 3, image: 'img/bavdur.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Bavdur', shortName: 'Bavdur', cost: 1, hp: 9, at: 3, image: 'img/bavdur.png',
       passive: { name: 'Bavmolle', type: 'bavmolle', pm: 1, turns: 1,
         text: 'Un tour sur deux : +1 PM (1 tour).' },
       actions: [
@@ -8202,7 +8217,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     tambourreau: {
-      type: 'monster', rarity: 'commune', name: 'Tambourreau', shortName: 'Tambourreau', cost: 4, hp: 36, at: 3, image: 'img/tambourreau.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Tambourreau', shortName: 'Tambourreau', cost: 4, hp: 36, at: 3, image: 'img/tambourreau.png',
       passive: { name: 'Tambours', type: 'tambours', at: 4, turns: 2, cooldown: 2,
         text: '+4 AT à tous les alliés (2 tours). Relance : 2 tours.' },
       actions: [
@@ -8213,7 +8228,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Boularbin et Gentyran : Communs du Booster du Dédale. */
     boularbin: {
-      type: 'monster', rarity: 'commune', name: 'Boularbin', shortName: 'Boularbin', cost: 5, hp: 50, at: 3, image: 'img/boularbin.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Boularbin', shortName: 'Boularbin', cost: 5, hp: 50, at: 3, image: 'img/boularbin.png',
       passive: { name: 'Steel Balls Run', type: 'steelBalls', turns: 2, cooldown: 3,
         text: 'Pendant 2 tours, chaque ligne de dégâts subie retire 100 % de CC à l’attaquant (1 tour). Relance : 3 tours.' },
       actions: [
@@ -8223,7 +8238,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     gentyran: {
-      type: 'monster', rarity: 'commune', name: 'Gentyran', shortName: 'Gentyran', cost: 2, hp: 13, at: 2, image: 'img/gentyran.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Gentyran', shortName: 'Gentyran', cost: 2, hp: 13, at: 2, image: 'img/gentyran.png',
       actions: [
         { name: 'Tyrannie', kind: 'attack', target: 'enemy',
           text: 'Inflige 80 % de l’AT à la cible et gagne +1 PM (1 tour).',
@@ -8235,7 +8250,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Pistillangue : Commun du Booster du Dédale. Pistiti = Symbiote (prend les dégâts de ses alliés, hors poison) + PM aux alliés pendant la fenêtre ; Pistilou = 100 % puis 80 % sur une cible adjacente. */
     pistillangue: {
-      type: 'monster', rarity: 'commune', name: 'Pistillangue', shortName: 'Pistillangue', cost: 4, hp: 34, at: 5, image: 'img/pistillangue.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Pistillangue', shortName: 'Pistillangue', cost: 4, hp: 34, at: 5, image: 'img/pistillangue.png',
       passive: { name: 'Pistiti', type: 'symbiote', turns: 2, cooldown: 3, pm: 2,
         text: 'S\u2019active seul en début de tour : pendant 2 tours, il prend à leur place les dégâts de ses alliés (hors poison) et leur donne +2 PM. Relance : 3 tours.' },
       actions: [
@@ -8246,7 +8261,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Dolid, Nheur'Gueule, Tentaclaques et Gangredogue : monstres du Booster du Dédale. */
     dolid: {
-      type: 'monster', rarity: 'epique', name: 'Dolid', shortName: 'Dolid', cost: 3, hp: 18, at: 8, image: 'img/dolid.png', baseActions: 1,
+      type: 'monster', rarity: 'epique', packOnly: 'dedale', name: 'Dolid', shortName: 'Dolid', cost: 3, hp: 18, at: 8, image: 'img/dolid.png', baseActions: 1,
       passive: { name: 'Doli Prane', type: 'doliPrane', dmg: 4, df: 30, turns: 2,
         text: 'En cas d\u2019attaque subie : marque la case de l\u2019attaquant pour le tour. S\u2019il finit son tour dessus, il prend 4 de dégâts et −30 % DF (2 tours). 1 fois par tour.' },
       actions: [
@@ -8256,7 +8271,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     nheurgueule: {
-      type: 'monster', rarity: 'commune', name: 'Nheur\u2019Gueule', shortName: 'Nheur\u2019Gueule', cost: 6, hp: 57, at: 3, image: 'img/nheurgueule.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Nheur\u2019Gueule', shortName: 'Nheur\u2019Gueule', cost: 6, hp: 57, at: 3, image: 'img/nheurgueule.png',
       passive: { name: 'Norgol', type: 'norgol', cooldown: 2,
         text: 'En début de tour, ramène l\u2019ennemi aligné sur une case adjacente à Nheur\u2019Gueule. Relance : 2 tours.' },
       actions: [
@@ -8266,7 +8281,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     tentaclaques: {
-      type: 'monster', rarity: 'commune', name: 'Tentaclaques', shortName: 'Tentaclaques', cost: 2, hp: 13, at: 1, image: 'img/tentaclaques.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Tentaclaques', shortName: 'Tentaclaques', cost: 2, hp: 13, at: 1, image: 'img/tentaclaques.png',
       passive: { name: 'Claques', type: 'claques', pct: 20, pm: 1,
         text: 'En début et fin de tour, inflige 20 % de l\u2019AT aux ennemis alignés et leur retire 1 PM.' },
       actions: [
@@ -8276,7 +8291,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       ],
     },
     gangredogue: {
-      type: 'monster', rarity: 'commune', name: 'Gangredogue', shortName: 'Gangredogue', cost: 3, hp: 25, at: 5, image: 'img/gangredogue.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Gangredogue', shortName: 'Gangredogue', cost: 3, hp: 25, at: 5, image: 'img/gangredogue.png',
       actions: [
         { name: 'Dogflore', kind: 'attack', target: 'enemyMonster', anyTarget: true,
           text: 'Inflige 100 % de l\u2019AT à l\u2019ennemi ciblé puis 30 % de l\u2019AT aux cibles adjacentes, et récupère 40 % des dégâts infligés. Sur un allié (lui exclu) : soigne de 7 PV.',
@@ -8285,7 +8300,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Scoliopode : Commun du Booster du Dédale. Incurable = fenêtre auto (attaqué : vole 2 PM à l'attaquant et le rend insoignable) ; Salivraison = érosion + dégâts ×3 contre jetons / copies / ressuscités. */
     scoliopode: {
-      type: 'monster', rarity: 'commune', name: 'Scoliopode', shortName: 'Scoliopode', cost: 6, hp: 62, at: 4, image: 'img/scoliopode.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Scoliopode', shortName: 'Scoliopode', cost: 6, hp: 62, at: 4, image: 'img/scoliopode.png',
       passive: { name: 'Incurable', type: 'incurable', turns: 2, cooldown: 3, pm: 2, noHeal: 1,
         text: 'S\u2019active seul en début de tour : pendant 2 tours, s\u2019il est attaqué, il vole 2 PM à son attaquant et le rend insoignable (1 tour). Relance : 3 tours.' },
       actions: [
@@ -8296,7 +8311,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Morfrelon : Rare du Booster du Dédale. Dardagnan = dégâts + poison cumulable dont la durée s'actualise (refresh) + −10 % DF cumulable (durée actualisée). */
     morfrelon: {
-      type: 'monster', rarity: 'rare', name: 'Morfrelon', shortName: 'Morfrelon', cost: 3, hp: 19, at: 6, image: 'img/morfrelon.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Morfrelon', shortName: 'Morfrelon', cost: 3, hp: 19, at: 6, image: 'img/morfrelon.png',
       actions: [
         { name: 'Dardagnan', kind: 'attack', target: 'enemy',
           text: 'Inflige 50 % de l\u2019AT et applique un poison cumulable de 50 % de l\u2019AT par tour (2 tours). La cible perd 10 % DF (2 tours), cumulable. La durée du poison et du malus s\u2019actualise à chaque coup sur la cible.',
@@ -8305,7 +8320,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Éperfide : Commun du Booster du Dédale. Toile-Xik = 3 cases aléatoires du board adverse marquées (2 tours) : −PM au début du tour des ennemis dedans et pct % de l'AT par ligne de dégâts d'attaque subie ; Drain = dégâts + 100 % de vol de vie. */
     eperfide: {
-      type: 'monster', rarity: 'commune', name: 'Éperfide', shortName: 'Éperfide', cost: 2, hp: 11, at: 2, image: 'img/eperfide.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Éperfide', shortName: 'Éperfide', cost: 2, hp: 11, at: 2, image: 'img/eperfide.png',
       actions: [
         { name: 'Toile-Xik', kind: 'support', target: 'none',
           text: 'Marque 3 cases aléatoires du board adverse pendant 2 tours. Les ennemis dedans subissent 50 % de l\u2019AT par ligne de dégâts subie et perdent 2 PM.',
@@ -8317,7 +8332,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Puceronde : Commun du Booster du Dédale. Brazéro = 30 % de ses PV manquants ; Largage Personnel = 50 % de l'AT + 20 % des PV érodés de chaque cible (2 ennemis ciblés, comme Boulgato). */
     puceronde: {
-      type: 'monster', rarity: 'commune', name: 'Puceronde', shortName: 'Puceronde', cost: 5, hp: 47, at: 1, image: 'img/puceronde.png',
+      type: 'monster', rarity: 'commune', packOnly: 'dedale', name: 'Puceronde', shortName: 'Puceronde', cost: 5, hp: 47, at: 1, image: 'img/puceronde.png',
       actions: [
         { name: 'Brazéro', kind: 'attack', target: 'enemy',
           text: 'Inflige 30 % de ses PV manquants.',
@@ -8329,7 +8344,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     },
     /* Armécréante : Rare du Booster du Dédale. Armée Ny plante un Iopprimé (intrus) sur le board ennemi au tour suivant. */
     armecreante: {
-      type: 'monster', rarity: 'rare', name: 'Armécréante', shortName: 'Armécréante', cost: 3, hp: 19, at: 5, image: 'img/armecreante.png',
+      type: 'monster', rarity: 'rare', packOnly: 'dedale', name: 'Armécréante', shortName: 'Armécréante', cost: 3, hp: 19, at: 5, image: 'img/armecreante.png',
       passive: { name: 'Mécréance', type: 'mecreance',
         text: 'Quand elle subit une attaque, elle revient à sa position précédente.' },
       actions: [
@@ -11808,7 +11823,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     const effects = ['winGame', 'regenFlat', 'healBuff', 'coin', 'odorat', 'paralys', 'contrecoup', 'ronces', 'sacrificePoison', 'sacrificeHeal', 'detonate', 'hairpay', 'soinBuff', 'shove', 'unshove', 'damage', 'damageAll', 'poison', 'heal', 'healAll', 'shield', 'buffAt', 'drainPa', 'draw',
       'tutor', 'swapSelf', 'alignSelf', 'lunedemiel', 'demilune', 'ombroglio', 'damageAdjFoes', 'hitSlots', 'fierte', 'resDebuff', 'poisonAdjacent', 'ccDocritBuff', 'sacrificeTeam', 'mindControl', 'amnesia', 'pmDebuffAll', 'swapAllyEnemy', 'stealAbility', 'dramaDT', 'familyBuff', 'graveDraw', 'graveSteal', 'graveTutor', 'graveStealTutor', 'assassinat', 'drawType', 'drawProtect', 'buffNextTurn', 'poisonBurst', 'shieldAll', 'shieldTarget', 'shieldMissing', 'healPlayer', 'damageSelf', 'selfCost', 'hpBoostTarget', 'stealMaxHp', 'martelement', 'drainPaRand', 'shieldAllTimed', 'leap', 'buffAtAlly', 'buffDoAlly', 'attackRandom', 'moveTarget', 'guard', 'chargeCrit', 'guardAll', 'critBoost', 'bluff', 'unheal', 'regen', 'nudge', 'taunt', 'pushToEnd', 'killTarget2', 'cleanseTarget', 'damagePlayer', 'doubleAt', 'doubleHp', 'paSurge',
       'doBuff', 'healSelf', 'flee', 'selfDo', 'rodeo', 'healTeam', 'erosiveBullet', 'boostNextSpell', 'erode', 'wake', 'duel', 'rewind', 'bounce', 'extraAction', 'discardPick', 'paBoost', 'vulnerable', 'chanceEcaflip', 'reveal', 'sylvestre', 'regard', 'atOrPa', 'curseRandom',
-      'stunAdj', 'esprit', 'cutLane', 'chaosWave', 'gueuloirMark', 'toileMark', 'delayCd', 'buffAtTarget', 'buffAtCards', 'kackitu', 'executeTarget', 'debuffAtAll', 'bossSwap', 'pullToSlot2Ally', 'weaponHeal', 'plantLater', 'bossReturn', 'dopouBuff', 'invis', 'polymorph', 'koolKill', 'stealPm', 'swapSelf', 'pullAdjacent', 'damageAdjacent', 'devour', 'cleanse', 'alignSelf', 'ward', 'stun', 'fly', 'debuffAt', 'tempHp', 'selfDestruct', 'healOthersPct', 'lockAction', 'extendEffects', 'extendAll', 'bounceAll', 'returnPrev', 'pmPoison', 'dopouPoison', 'beamCharge', 'plantIntruder', 'summonToken', 'guardTarget', 'link', 'shove', 'stealAt', 'damageRandom', 'trapDeck', 'sacrifice', 'roulette', 'atTemp', 'tempMaxHp', 'devourAny', 'jump', 'reap', 'badDay', 'extraActionAll', 'skipTurn', 'doDebuff', 'healPain', 'pushHit', 'hpLoss', 'noMove', 'pm', 'swapBoards', 'pmDebuff', 'pullAlly', 'reviveAlly', 'noCrit', 'shoveSelf', 'selfMaxHp', 'stunChance', 'jumpTo', 'radicelle', 'healRight', 'extraActionSelf', 'summonRandom', 'summonJump', 'summonFoe', 'summonAlly', 'shuffleFoes', 'buffAtSelf', 'moveChoose', 'hitAligned', 'paLeech', 'damageHome', 'twinStrike', 'stripEffects', 'ecorce', 'cadranAdd', 'shortenEffects', 'healRecvDown', 'dfBuff', 'kamasBonusMatch', 'immuneNeg', 'bait', 'swapAllies', 'jumpAlly', 'teleport', 'transe', 'equipSlot', 'martyrAt', 'vitalReduce', 'healEvo', 'craBoost', 'xelorFlip', 'indBuff', 'puppetMorph'];
+      'stunAdj', 'esprit', 'cutLane', 'chaosWave', 'gueuloirMark', 'toileMark', 'delayCd', 'buffAtTarget', 'buffAtCards', 'kackitu', 'executeTarget', 'debuffAtAll', 'bossSwap', 'pullToSlot2Ally', 'weaponHeal', 'plantLater', 'bossReturn', 'dopouBuff', 'invis', 'polymorph', 'koolKill', 'stealPm', 'swapSelf', 'pullAdjacent', 'damageAdjacent', 'devour', 'cleanse', 'alignSelf', 'ward', 'stun', 'fly', 'debuffAt', 'tempHp', 'selfDestruct', 'healOthersPct', 'lockAction', 'extendEffects', 'extendAll', 'bounceAll', 'returnPrev', 'pmPoison', 'dopouPoison', 'beamCharge', 'plantIntruder', 'summonToken', 'guardTarget', 'link', 'shove', 'stealAt', 'stealDo', 'damageRandom', 'trapDeck', 'sacrifice', 'roulette', 'atTemp', 'tempMaxHp', 'devourAny', 'jump', 'reap', 'badDay', 'extraActionAll', 'skipTurn', 'doDebuff', 'healPain', 'pushHit', 'hpLoss', 'noMove', 'pm', 'swapBoards', 'pmDebuff', 'pullAlly', 'reviveAlly', 'noCrit', 'shoveSelf', 'selfMaxHp', 'stunChance', 'jumpTo', 'radicelle', 'healRight', 'extraActionSelf', 'summonRandom', 'summonJump', 'summonFoe', 'summonAlly', 'shuffleFoes', 'buffAtSelf', 'moveChoose', 'hitAligned', 'paLeech', 'damageHome', 'twinStrike', 'stripEffects', 'ecorce', 'cadranAdd', 'shortenEffects', 'healRecvDown', 'dfBuff', 'kamasBonusMatch', 'immuneNeg', 'bait', 'swapAllies', 'jumpAlly', 'teleport', 'transe', 'equipSlot', 'martyrAt', 'vitalReduce', 'healEvo', 'craBoost', 'xelorFlip', 'indBuff', 'puppetMorph'];
     const checkEffects = (label, list) => {
       if (!Array.isArray(list) || list.length === 0) errors.push(label + ' : effets manquants');
       else list.forEach((e) => {
@@ -15465,6 +15480,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       if (pyro) {
         for (let k = 0; k < pyro.count; k++) {
           const pg = this.spawn(me, pyro.token, this.state.nextUid++, { token: true, cc: this.baseCritOf(me), acted: true, asleep: this.sick(me) });
+          pg.overLimit = true; // Pyrotek : dépasse la limite du board
           me.board.push(pg);
           this.emit(events, { type: 'split', key: tm(pg), card: pyro.token, player: me.idx, text: def.name + ' · ' + pyro.name + ' : ' + CARDS[pyro.token].name + ' apparaît (' + pg.hp + ' PV)' });
         }
@@ -16251,7 +16267,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       if (ps && ps.type === 'hotte') { // Hotte de Nowel (Nicolas Nowel) : 1 Cadob\u2019 par tour, hors limite du board ; pas à la simple pose de la Légende
         if (placing || this.state.winner !== null) return;
         this.emit(events, { type: 'info', text: p.name + ' \u00b7 ' + ps.name + ' : un ' + CARDS[ps.token].name + ' apparaît' });
-        this.spawnToken(p, ps.token, events, true);
+        this.spawnToken(p, ps.token, events, true, true);
         return;
       }
       if (ps && ps.type === 'asalar') { // Fils d'Asalar (Crocoburio) : en début de tour, dégâts au Joueur adverse (sans les DO) ; pas à la simple pose de la Légende
@@ -19276,6 +19292,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
               break;
             }
             const planted = this.spawn(foe, e.token, this.state.nextUid++, { token: true, acted: true, foePlanted: true });
+            if (e.overLimit) planted.overLimit = true; // Lancer de Tofu : ne prend pas de place sur le board ennemi
             if (e.res) planted.resPerm = e.res; // Résistance permanente de l'invocation (en %, sans limite de durée)
             foe.board.push(planted);
             this.makeTwin(foe, planted, events);
@@ -19303,6 +19320,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
             const tok = this.spawn(ctx.owner, e.token, this.state.nextUid++, { token: true, acted: true });
             if (e.hp > 0) { tok.maxHp += e.hp; tok.hp += e.hp; } // sort Expert : PV bonus de l'invocation
             if (e.hpMult > 1) { const add = Math.round(tok.maxHp * (e.hpMult - 1)); tok.maxHp += add; tok.hp += add; } // Pyroverse : PV multipliés
+            tok.overLimit = true; // invoqué sans tenir compte de la limite : ne prend aucune place du board
             if (e.life) tok.life = e.life; // Mon ami Imaginaire : disparaît au bout de `life` tours de son propriétaire
             ctx.owner.board.push(tok);
             this.emit(events, { type: 'split', key: tm(tok), card: e.token, player: ctx.owner.idx, text: CARDS[e.token].name + ' apparaît (' + tok.hp + ' PV)' });
@@ -20961,7 +20979,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
         const ep = passiveOf(killer, 'emballage');
         if (!ep || killer.hp <= 0 || this.state.winner !== null) continue;
         this.emit(events, { type: 'info', key: tm(killer), text: CARDS[killer.cardId].name + ' \u00b7 ' + ep.name + ' : un ennemi est mort, un Cadob\u2019 apparaît' });
-        this.spawnToken(this.enemyOf(owner), ep.token, events, true);
+        this.spawnToken(this.enemyOf(owner), ep.token, events, true, true);
       }
       if (m.cardId === 'cadob' && !(m.echo > 0)) { // Nowel (Nicolas Nowel) : à la mort d'un Cadob\u2019, les alliés gagnent des PV et +AT (infini)
         const nw = this.legendPassiveOf(owner, 'nowelBless');
@@ -21257,7 +21275,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       m.ogreDone = true;
       m.altImage = ps.image;
       this.emit(events, { type: 'info', key: tm(m), text: CARDS[m.cardId].name + ' \u00b7 ' + ps.name + ' : change d\u2019apparence et invoque un ' + CARDS[ps.token].name });
-      this.spawnToken(owner, ps.token, events, true);
+      this.spawnToken(owner, ps.token, events, true, true);
     }
     /** Cafard (Cafard Fadet) : chaque ligne de dégâts subie ajoute des modificateurs temporaires (directs : +Résistance / +indirects subis ; indirects : −indirects subis / −Résistance). */
     cafardHit(m, opts, events) {
@@ -21616,7 +21634,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       { const ns = this.classOf(p).passive.nowelSpawn; // Turyé : 1 Cadob\u2019 par tour, hors limite du board
         if (ns && this.state.winner === null && !p.dead) {
           this.emit(events, { type: 'info', text: p.name + ' \u00b7 Turyé : un ' + CARDS[ns.token].name + ' apparaît' });
-          this.spawnToken(p, ns.token, events, true);
+          this.spawnToken(p, ns.token, events, true, true);
         } }
       { const cbl = this.teamPassives(p).map((x) => x.combo).filter(Boolean), cb = cbl.length ? { max: cbl[0].max, gain: cbl.reduce((t, x) => t + x.gain, 0) } : null; // Roublard : +1 Combo à chaque monstre du board au début de chaque tour de l'équipe (2v2 : tour de l'allié compris ; doublon : cumul)
         if (cb) for (const x of p.board) if (typeof x.combo === 'number' && x.combo < cb.max) { x.combo = Math.min(cb.max, x.combo + cb.gain); this.emit(events, { type: 'buff', key: tm(x), amount: cb.gain, text: CARDS[x.cardId].name + ' : Combo ' + x.combo }); } }
@@ -21690,7 +21708,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       for (const m of p.board) { // Dés de la Chance : chance de gagner des PA au début du tour
         for (const eq of m.equipment) {
           const sp = CARDS[eq.cardId].passive?.equipSpawn; // Chapeau / Cape du Papa Nowel (Nowel !) : 1 Cadob\u2019 par tour
-          if (sp && this.state.winner === null) { this.emit(events, { type: 'info', key: tm(m), text: CARDS[eq.cardId].name + ' \u00b7 Nowel ! : un ' + CARDS[sp.token].name + ' apparaît' }); this.spawnToken(p, sp.token, events, true); }
+          if (sp && this.state.winner === null) { this.emit(events, { type: 'info', key: tm(m), text: CARDS[eq.cardId].name + ' \u00b7 Nowel ! : un ' + CARDS[sp.token].name + ' apparaît' }); this.spawnToken(p, sp.token, events, true, true); }
           const roll = CARDS[eq.cardId].passive?.paChance;
           if (!roll || this.rng() * 100 >= this.chanceOf(p, roll.chance)) continue; // Kalyptus : +25 %
           const paGain = roll.pa + this.plusOneOf(p); // Tacheté : +1 PA
@@ -21883,7 +21901,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
           } else if (passive.pool && passive.countsInBoard && this.troopCount(p) >= this.maxBoardOf(p)) { // Champêtre : l'invocation compte dans la limite du board
             this.emit(events, { type: 'info', key: tm(m), text: CARDS[m.cardId].name + ' · ' + passive.name + ' : terrain complet, aucune invocation' });
           } else if (passive.pool) this.spawnToken(p, passive.pool[Math.floor(this.rng() * passive.pool.length)], events, true); // Champêtre (Tournesol Affamé) : monstre aléatoire du pool
-          else for (let i = 0; i < (passive.count || 1); i++) this.spawnToken(p, passive.token, events, !!passive.keepPassive); // Cadaube (Minotoboule) : count jetons d'un coup
+          else for (let i = 0; i < (passive.count || 1); i++) this.spawnToken(p, passive.token, events, !!passive.keepPassive, !!passive.overLimit); // Cadaube (Minotoboule) : count jetons d'un coup
         }
       }
       for (const m of p.board.slice()) { // Jouissance (Pougnette) : au N-ième tour, tue les monstres ennemis des bords, puis meurt
@@ -21945,6 +21963,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
         if (m.gwoCd > 0) continue;
         m.gwoCd = ps.cooldown;
         const kid = this.spawn(p, ps.token, this.state.nextUid++, { token: true, cc: this.baseCritOf(p), acted: this.sick(p), asleep: this.sick(p) });
+        kid.overLimit = true; // Gwo Pwout : dépasse la limite du board
         p.board.push(kid);
         this.emit(events, { type: 'split', key: tm(kid), card: ps.token, player: p.idx, text: CARDS[m.cardId].name + ' · ' + ps.name + ' : ' + CARDS[ps.token].name + ' est invoqué (' + kid.hp + ' PV)' });
       }
@@ -22017,7 +22036,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
           if (basePs.type !== 'overSpawn' || m.noPassive || m.silenced > 0 || m.pcd[i] > 0 || this.state.winner !== null) return;
           m.pcd[i] = basePs.cooldown;
           this.emit(events, { type: 'info', key: tm(m), text: CARDS[m.cardId].name + ' · ' + basePs.name + ' : ' + CARDS[basePs.token].name + ' invoqué (hors limite de terrain)' });
-          this.spawnToken(p, basePs.token, events, !!basePs.keepPassive);
+          this.spawnToken(p, basePs.token, events, !!basePs.keepPassive, true);
         });
         allPassives(m).forEach((basePs, i) => { // Pyroboost (Katragon) : +PM et +DoPou aux alliés
           if (basePs.type !== 'pyroboost' || m.noPassive || m.silenced > 0 || m.pcd[i] > 0 || this.state.winner !== null) return;
@@ -22074,7 +22093,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
           if (m.mentheTurn < basePs.first || (m.mentheTurn - basePs.first) % basePs.every !== 0 || (m.mentheCount || 0) >= basePs.max) return;
           m.mentheCount = (m.mentheCount || 0) + 1;
           this.emit(events, { type: 'info', key: tm(m), text: CARDS[m.cardId].name + ' · ' + basePs.name + ' : un ' + CARDS[basePs.token].name + ' apparaît (' + m.mentheCount + '/' + basePs.max + ')' });
-          this.spawnToken(p, basePs.token, events, true);
+          this.spawnToken(p, basePs.token, events, true, true);
         });
         allPassives(m).forEach((basePs, i) => { // Affiliation (Kong de Monte Cristaux) : fenêtre d'esquive (poussé de 1 case par ligne), puis relance
           if (basePs.type !== 'affiliation' || m.noPassive || m.silenced > 0 || m.pcd[i] > 0) return;
@@ -22146,7 +22165,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
         allPassives(m).forEach((basePs) => { // Globe-trotteur (Silhouette d'Ombre) : invoque un Globilum (1 fois par combat, hors limite du board)
           if (basePs.type !== 'globetrotteur' || m.noPassive || m.silenced > 0 || m.globDone || this.state.winner !== null || !p.board.includes(m)) return;
           m.globDone = true;
-          this.spawnToken(p, basePs.token, events, true);
+          this.spawnToken(p, basePs.token, events, true, true);
           const gl = p.board[p.board.length - 1];
           if (gl && gl !== m) gl.summoner = m.uid;
         });
@@ -22309,7 +22328,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
         allPassives(m).forEach((basePs) => { // Pacte Démoniaque (Kabahal) : invoque un Bras Démoniaque et échange sa place avec lui
           if (basePs.type !== 'pacte' || m.noPassive || m.silenced > 0 || this.state.winner !== null || !p.board.includes(m)) return;
           const before = p.board.length;
-          this.spawnToken(p, basePs.token, events, true);
+          this.spawnToken(p, basePs.token, events, true, true);
           const arm = p.board[p.board.length - 1];
           if (p.board.length > before && arm && arm !== m) {
             this.swapLocations(p, m, arm);
@@ -22545,7 +22564,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
           if (m.lienCc) this.emit(events, { type: 'info', key: tm(m), text: CARDS[m.cardId].name + ' \u00b7 ' + basePs.name + ' : +' + basePs.cc + ' % de CC \u00e0 tous les alli\u00e9s' });
           if (m.ange) return; // Ange de la Mort : aucune invocation
           this.emit(events, { type: 'info', key: tm(m), text: CARDS[m.cardId].name + ' \u00b7 ' + basePs.name + ' : ' + CARDS[basePs.token].name + ' invoqu\u00e9 (hors limite de terrain)' });
-          this.spawnToken(p, basePs.token, events, true);
+          this.spawnToken(p, basePs.token, events, true, true);
         });
         allPassives(m).forEach((basePs, i) => { // Éboulement (Phossile) : marque les cases 1, 2, 3 et la sienne, puis relance
           if (basePs.type !== 'eboulement' || m.noPassive || m.silenced > 0 || m.pcd[i] > 0 || this.state.winner !== null) return;
@@ -22590,7 +22609,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
           if (basePs.type !== 'armement' || m.noPassive || m.silenced > 0 || this.state.winner !== null) return;
           const pickW = basePs.pool[Math.floor(this.rng() * basePs.pool.length)];
           this.emit(events, { type: 'info', key: tm(m), text: CARDS[m.cardId].name + ' · ' + basePs.name + ' : ' + CARDS[pickW].name + ' invoquée' });
-          this.spawnToken(p, pickW, events, true);
+          this.spawnToken(p, pickW, events, true, true);
         });
         allPassives(m).forEach((basePs) => { // Morgenstern de Guerre : frappe automatique en début de tour
           if (basePs.type !== 'startStrike' || m.noPassive || m.silenced > 0 || m.stunned || m.doomed || this.state.winner !== null) return;
@@ -23074,6 +23093,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
         if (i === -1) break;
         const card = p.discard.splice(i, 1)[0];
         const m = this.spawn(p, card.cardId, card.uid, { cc: this.baseCritOf(p), acted: this.sick(p), asleep: this.sick(p), revived: true, brikole: boss.uid });
+        m.overLimit = true; // Brikole : dépasse la limite du board
         m.hp = Math.max(1, Math.floor((m.maxHp * ps.pct) / 100));
         p.board.push(m);
         this.emit(events, { type: 'split', key: tm(m), card: card.cardId, player: p.idx, text: CARDS[card.cardId].name + ' : ressuscite (' + ps.name + ', ' + m.hp + ' PV)' });
@@ -23115,6 +23135,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       if (i === -1) return; // la carte a déjà été reprise (cimetière, pioche)
       p.discard.splice(i, 1);
       const m = this.spawn(p, last.cardId, last.uid, { cc: this.baseCritOf(p), acted: this.sick(p), asleep: this.sick(p), revived: true });
+      m.overLimit = true; // Maison fantôme : au-delà de la limite du board
       p.board.push(m);
       this.emit(events, { type: 'split', key: tm(m), card: last.cardId, player: p.idx, text: CARDS[last.cardId].name + ' : ressuscite (maison fantôme)' });
     }
@@ -23689,8 +23710,9 @@ html.no-pack-anim .adv-door.ready { animation: none; }
     }
 
     /** Jeton invoqué par un passif (ex. la fleur du Tournesol) : joue tout de suite, ignore la limite du terrain. */
-    spawnToken(owner, tokenId, events, keepPassive) {
+    spawnToken(owner, tokenId, events, keepPassive, overLimit) {
       const tok = this.spawn(owner, tokenId, this.state.nextUid++, keepPassive ? { token: true } : { noPassive: true, token: true });
+      if (overLimit) tok.overLimit = true; // « Dépasse la limite du board » : ne prend aucune place du board restant
       owner.board.push(tok);
       this.emit(events, { type: 'split', key: tm(tok), card: tokenId, player: owner.idx,
         text: CARDS[tokenId].name + ' apparaît (' + tok.hp + ' PV)' });
@@ -28436,7 +28458,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
       group('vs-dedale', '⛏️ Aventure', 'Explorez en solo',
         mode({
           extra: 'dedale', icon: h('img', { class: 'mode-img', src: 'data:image/webp;base64,UklGRq4HAABXRUJQVlA4IKIHAACQJACdASpgAGAAPm0ukkakIqGhKrVc+IANiWMAugfRLT+QiMSamCvB8VNdxnxZc4/ySTwcd9upByI7vJxK87B/teVT859Qta5cCVYXeefEMYP8frRTNGXd4sWfujVC0HuXhNcxbqOHfoH6DIQcxM8SBWQBy2qs/qMhqbdPrq+FDBTTF/Lr3MARBGeuHWLlwlBbhM6hQooBGd589+uxDFsthp0MYeOosa7/3FBN95MOmZ6sK5I3f9UVw+5Ui1NXs7gM7N8SoFxVleVL05HXJdh8zwh1WBPCa24wlmPST9HHdgZ32ZUs+vTlwRSjckVEAF5l9Y/lvsrrWysPnm1K1S3+U9Jn7RkU97r/KosFYKl81l9iE3C9N1YYL0L0XMRtLnfaN4sW7elfm9vAs0cAAP1danXx2mhNgXZQXRmVIhs2+L2YQTU1RLuBGE7JEZEhZk+8KI+2d6T5DxNwOSSC7ip5v11wYp0Ukmu2EDfcwpDeLrv6vwdkAaRjgFwx+tapHKsjXtblUSU0xn8eIS/B4bz30CJfR5ty5aKUokwnK0Vm2j6Om7rBZG9uh0ysusQ+DxgmWpKvKIqqexNkBtoM5XeZwSGjhyofCRT3p2QXTIux4PBbGQTEg0RqErAc/EE1h0ntQPGx0mU6C57E9WaaqzEfY/rOu8rc2eODa7gWL4nXpLccVvnWsSkxYxK7diewz+xI/OUvWHkYcN8W1jIy2a61Lr2vKrhDSHnriDuVr+2HyGKVl2N0RR0wzS3Ysk4NkQTQlfqft2qrXGdoCFTgEgNyxooUbLupU+P2ZUaJPPlNhfntNytyYKlspxCfnKQ/zeMZgzql9qPSVQBOoxMg5a9J1D7WsjKAGJKKEO/WYnif0apZhgFXP8qQytlJ/6Y585S9AocFoPLYvrWq7owmv08l9E7w33KL6Vuy+tPJolbsYOgw7P3B52bB5ytaLqW38E4PkvbHTffIprZ8Gm0hD1Ex6PvJNaiUIW7w6O+5Z/U1FFDvkuXk+D8NtamhO2vpeHbO6w101G0AjkylJZyUhO6R3gOE+J9aBJ4Ke8+sizhwW9IX1SXzOtCpXk+iv6RzzNe641YPipU9mpgTnbM09+jDDGVl0K2cbWjVW4nPMa8QFyWL1q5If5B8la3wrNAsy/YNWplsGTlSoSwi45rM3dX6y1Hm5bp2NfxYXGvbH3v6/Ihke5Hn6xuPvTUwHA34AKdbIxeBoqY9LGkYJK9EFZKolxvkfhOD2s+M6xKxR72UN4yj+o6ZDQB4OYk7DJlGBduZh/oEUrXvZ4XREZ6HyB2JaZ28k9P9jw07xnQNemtB8/O3CQ9rqTCa8+2+o0wr5GOWgWbFAoXWyW3oZnBdrqhJNZ2Hii4IckZkzspBpXzdE0mWZFsMOKu/6H8tuo/JpwKfYBovdF1rCyY7ISHtLsrioZZNVI+LDu9fIO76HBNaD6yj05jLaMcDCYZChDQH7y5203+L2NjVgN5V9GxrSsPQGdH50lpPc1r66yP/W/n52TzcDvqtOoYRorE4+qzrBr/NPb7zsxrYbGeUB+uT/9a43lS8G4CIw05XiZfxMK2WFY9bLIsrzjXJip4sAhxP2oIBo1DPffmgxQk4AlsHB97S+xR7Z7CfHp/+GWVhn3XshrdfQnJCd6K0vDgHE/lk+ObaF6Tr+VpeZ1MeB2xDBQ4vkS7c94Tq+2IqSZ5fObGOii3/JtOUudb+hh6Auio6xcpXqfJC+4Xdoi+8LhdbRtctaY+qUGxNIGoXBQb/L7qupYDHf6NGMDtw1MNeMp2Kl/PCpgXf6Snru87PK2LgKrxAi0RvObKKHWFFdPLB8ydDnLUQDcTOKq6Nwcj/NFRNqSW+SaGEcn5vy+UO9VdE1JzY6N5gUON4wT2lX1ohcWVzdFbLlBme4yE1j4L54kN9q2ohH8xC9COvihFjWiLDaGRNYGvdHXUXWy7pUFAGrUxqcm6BdhsBV3l7Rs/eydVyq6sPxFBwqoSeacpExNeCaLj1L4vA4E04+TCTs1beJTj2LTrzKi60mEcIttnmCpNycp3Ak1WP9acPXnEAZD3RwZgOpGsw/j8B6oMxw2l0/LoKductz8h1jdxswVq9cQ3MJXT/U3dPgl6evvuIPkfxjJ5xef9FvXTxgunavEYCfIs/OqljA5zE2zXyrCuTgglKPLN8erEBVrN/x2BIMqQEVD+bNEIxK0CHJev9BU8QdE9rENQog3DHAU3iFr+WRQzAnYdgSMQzXyN37dylNi7TsFCaxUY7kycaBKUuH2PZ7YJnsbBiV63D3/HAA3kbEO5wurdoW6D2E6aRmJQ3rckiFF8p4+qfsuNGJ/PK2Ck/uHnYnxG2LiKoIoaGmJayBU80iNrq7hcOcWjYHiGZAaCuptlP9b48C001fXfv2qrCitH9X2U327++rSd78/ub9KVRwsu3H5GYZgG4rWgMmXyfD111tOpnj2/UoAnq/KtRYkpuKxTpczjmYILmvH7HvWJLwYshbynjuQ9EcE4utOOrQymuoRGeBIREsghDAMcMLox5tWjZNXVE8DZc/fl9wjsB71a97qwp/EVug3Z9mB/Gg5J3tsITu0AY8hwyym5G7XjfgAAA', alt: '', draggable: 'false' }), title: 'Le Dédale', sub: 'Profondeur 1 · Mines Abandonnées',
-          chips: [chip('BÊTA', 'beta'), chip(FG.Dedale && FG.Dedale.hasProgress() ? 'Reprendre' : 'Exploration'), chip('Nouveau', 'gold')], // BÊTA : mode encore en cours de développement
+          chips: [chip(FG.Dedale && FG.Dedale.hasProgress() ? 'Reprendre' : 'Exploration'), chip('Nouveau', 'gold')],
           onclick: () => FG.Dedale.open(),
         })),
       group('vs-online', '🌐 En ligne', 'Contre de vrais joueurs',
@@ -28587,11 +28609,11 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
   const DD_KINDS = [['all', 'Tout'], ['monster', 'Monstres'], ['boss', 'Boss'], ['charm', 'Breloques'], ['cube', 'Cubes'], ['spell', 'Sorts']];
   const DD_TIERS = {
     monster: RARITY_FILTERS, boss: RARITY_FILTERS,
-    charm: [['all', 'Tous'], ['Novice', 'Novice'], ['Expert', 'Expert'], ['Maître', 'Maître']],
+    charm: [['all', 'Tous'], ['Novice', 'Novice'], ['Expert', 'Expert'], ['Maître', 'Maître'], ['Boss', 'Boss']],
     cube: [['all', 'Tous'], ['Commun', 'Commun'], ['Rare', 'Rare'], ['Épique', 'Épique'], ['Mythique', 'Mythique'], ['Exalté', 'Exalté']],
-    spell: [['all', 'Tous'], ['Expert', 'Expert'], ['Maître', 'Maître']],
+    spell: [['all', 'Tous'], ['Expert', 'Expert'], ['Maître', 'Maître'], ['Boss', 'Boss']],
   };
-  const DD_TIER_CLASS = { Commun: 'commune', Rare: 'rare', 'Épique': 'epique', Mythique: 'mythique', 'Exalté': 'exalte', Novice: 'commune', Expert: 'rare', 'Maître': 'legendaire' };
+  const DD_TIER_CLASS = { Commun: 'commune', Rare: 'rare', 'Épique': 'epique', Mythique: 'mythique', 'Exalté': 'exalte', Novice: 'commune', Expert: 'rare', 'Maître': 'legendaire', Boss: 'mythique' };
   /** Tous les objets de la vue Dédale : { key, kind, tier, name, id? (carte), src?, text? }. */
   let dedaleItemsCache = null;
   function dedaleItems() {
@@ -28689,7 +28711,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
       collectionModeBar(),
       h('section', { class: 'col-hero' },
         h('div', { class: 'col-hero-top' },
-          h('div', null, h('h2', null, 'Collection Dédale'), h('span', { class: 'col-sub' }, plural(nb('charm'), 'Breloque') + ' · ' + plural(nb('cube'), 'Cube') + ' · ' + plural(nb('spell'), 'Sort') + ' Expert / Maître')),
+          h('div', null, h('h2', null, 'Collection Dédale'), h('span', { class: 'col-sub' }, plural(nb('charm'), 'Breloque') + ' · ' + plural(nb('cube'), 'Cube') + ' · ' + plural(nb('spell'), 'Sort') + ' Expert / Maître / Boss')),
           h('div', { class: 'col-score' }, h('b', null, String(have)), h('span', null, ' / ' + cards.length), h('small', null, 'monstres et boss'))),
         h('div', { class: 'col-meter' },
           h('div', { class: 'col-track', role: 'progressbar', 'aria-label': 'Progression des cartes du Dédale', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': pct }, h('i', { style: { width: pct + '%' } })),
@@ -30374,6 +30396,10 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
   ART.s.repos = { w: 35, h: 30, ox: -17.5, oy: -15, src: LEGEND.find((l) => l[0] === 'Repos')[1] }; // icône « Repos » de la légende
   ARTS.repos = { kind: 'badge', scale: 1.2 };
   ARTS.marchand = { kind: 'badge', scale: 1.45 }; // bien visible : l'icône remplit presque tout le cadre
+  ART.s.recalcitrante = { w: 35, h: 30, ox: -17.5, oy: -15, src: LEGEND.find((l) => l[0] === 'Salle Récalcitrante')[1] }; // icône « Salle Récalcitrante » de la légende
+  ARTS.recalcitrante = { kind: 'badge', scale: 1.2 };
+  ART.s.piege = { w: 35, h: 30, ox: -17.5, oy: -15, src: LEGEND.find((l) => l[0] === 'Salle piège')[1] }; // icône « Salle piège » de la légende
+  ARTS.piege = { kind: 'badge', scale: 1.2 };
   ARTS.depart = { kind: 'badge', scale: 1.2 }; // icône de départ agrandie (les autres icônes de badge restent à 0.85)
 
   /** Cubes (objets d'exploration) : bonus appliqués au Joueur pendant les combats du Dédale. `pm` : PM donnés au monstre posé sur la case choisie du board. */
@@ -30653,6 +30679,8 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
     forge: { label: 'La Forge', note: 'Une forge : fusionnez 2 Cubes identiques pour obtenir la rareté supérieure, ou 2 Breloques ou 2 sorts Novice identiques pour obtenir leur version Expert, contre des Daedalux.' },
     repos: { label: 'Salle de Repos', note: 'Un lieu de repos : une seule fois, restaure 100 % des PV perdus par l’érosion (Joueur et monstres).' },
     vide: { label: 'Salle vide', note: 'Il n’y a rien ici.' },
+    recalcitrante: { label: 'Salle Récalcitrante', note: 'Une salle de combat qui propose un nouveau combat à chaque fois que vous y repassez (2 à 3 combats, puis elle devient vide).' },
+    piege: { label: 'Salle piège', note: 'Un piège se referme derrière vous : impossible de reculer, il faut gagner le combat pour ressortir.' },
     sortie: { label: 'Sortie', note: 'Remonter à la surface.' },
   };
 
@@ -30815,7 +30843,14 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
     // Salles spéciales : éloignées de l'Entrée, culs-de-sac d'abord
     const pool = [...rooms.values()].filter((p) => k(...p) !== k(...start) && k(...p) !== k(...boss) && dist.get(k(...p)) >= 2);
     const leaves = shuffle(pool.filter((p) => adj.get(k(...p)).length === 1)), others = shuffle(pool.filter((p) => adj.get(k(...p)).length > 1));
-    const spots = leaves.concat(others);
+    let spots = leaves.concat(others);
+    let recalId = null; // Salle Récalcitrante : 6 % de chance par Profondeur, une seule ; le plus souvent (70 %) juste avant le Boss
+    if (Math.random() < 0.06 && spots.length) {
+      const before = pool.find((q) => k(...q) === adj.get(k(...boss))[0]);
+      const pick = before && Math.random() < 0.7 ? before : spots[rnd(spots.length)];
+      recalId = k(...pick);
+      spots = spots.filter((q) => k(...q) !== recalId);
+    }
     const kinds = shuffle([['coffrecube', 'coffrecube'], ['marchand', 'marchand']]);
     if (level > 1 || Math.random() < 0.5) kinds.push(['coffrebreloque', 'coffrebreloque']); // Salle à Breloque : Profondeur 1 : 50 % de chance d'en avoir une ; ensuite toujours une
     if (level > 1) kinds.push(['forge', 'forge']); // La Forge : une par Profondeur, jamais en Profondeur 1
@@ -30829,7 +30864,10 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
     for (const [id, [c, r]] of rooms) {
       if (id === k(...start) || id === k(...boss)) continue;
       const sp = special.get(id);
-      list.push(sp ? [c, r, sp[0], sp[1]] : [c, r, 'vide']);
+      if (id === recalId) list.push([c, r, 'recalcitrante', 'recalcitrante']);
+      else if (sp) list.push([c, r, sp[0], sp[1]]);
+      else if (Math.random() < 0.02) list.push([c, r, 'piege', 'piege']); // Salle piège : 2 % de chance pour chaque salle de combat (plusieurs possibles)
+      else list.push([c, r, 'vide']);
     }
     const links = [[exit[0], exit[1], start[0], start[1]], [boss[0], boss[1], stairs[0], stairs[1]]];
     for (const [a, b] of edges.values()) links.push([a[0], a[1], b[0], b[1]]);
@@ -30856,7 +30894,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
   let tavernMsg = ''; // dernier message du Tavernier
   let forgeOpen = false; // interface de la Forge ouverte
   let forgeMsg = ''; // dernier message de la Forge
-  let forgeSel = null, forgePage = 0, forgeQ = '', forgePossible = true, forgeEqOnly = false; // interface de la Forge : recette choisie, page, recherche, cases à cocher
+  let forgeSel = null, forgePage = 0, forgeQ = '', forgePossible = false, forgeEqOnly = false; // interface de la Forge : recette choisie, page, recherche, cases à cocher
   const forgeCounts = new Set(); // filtre « Ingrédients » (nombre d'ingrédients)
   let resetting = false; // confirmation de « Recommencer » affichée (des Daedalux seraient perdus)
   let challenge = null; // combat proposé { id, fight } : c'est le joueur qui choisit de le lancer
@@ -31181,7 +31219,8 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
   }
 
   const isKnown = (id) => run.visited.has(id) || [...DEPTH.adj.get(id)].some((n) => run.visited.has(n));
-  const canMove = (id) => DEPTH.adj.get(run.pos).has(id);
+  const isTrapped = () => { const r = DEPTH.rooms.get(run.pos); return !!r && r.type === 'piege' && !run.cleared.has(r.id); }; // Salle piège : tant que le combat n'est pas gagné, on ne peut pas ressortir
+  const canMove = (id) => !isTrapped() && DEPTH.adj.get(run.pos).has(id);
 
   /** Lance le combat d'une salle : les monstres sont déjà sur le board adverse. La salle n'est franchie qu'en cas de victoire. */
   const DAEDALUX_ICON = "data:image/webp;base64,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"; // monnaie du Dédale
@@ -31394,7 +31433,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
   const FOE_BONUS_1 = { 1: { at: 4, mhp: 20 }, 2: { at: 5, mhp: 25 }, 3: { at: 2, mhp: 15 }, 4: { at: 2, mhp: 8 }, 5: { at: 1, mhp: 2 } };
   const FOE_BONUS_2 = { 1: { at: 8, mhp: 40 }, 2: { at: 10, mhp: 50 }, 3: { at: 6, mhp: 35 }, 4: { at: 5, mhp: 30 }, 5: { at: 3, mhp: 20 } }; // Profondeur 2
   const FOE_BONUS_3 = { 1: { at: 10, mhp: 50 }, 2: { at: 12, mhp: 60 }, 3: { at: 8, mhp: 45 }, 4: { at: 7, mhp: 40 }, 5: { at: 5, mhp: 30 } }; // Profondeur 3
-  const FOE_DEPTH = { 1: { res: 6, line: 1, ccut: 1 }, 2: { res: 10, line: 2, ccut: 1 }, 3: { res: 14, line: 3, ccut: 2 }, 4: { res: 18, line: 3, ccut: 3 }, 5: { res: 22, line: 4, ccut: 4 }, 6: { res: 26, line: 5, ccut: 5 }, 7: { res: 30, line: 6, ccut: 6 } }; // Bonus défensifs des monstres par Profondeur : % Résistance, −N dégâts subis par ligne, −N dégâts subis par ligne en critique (en plus)
+  const FOE_DEPTH = { 1: { res: 6, line: 1, ccut: 2 }, 2: { res: 10, line: 1, ccut: 2 }, 3: { res: 14, line: 1, ccut: 2 }, 4: { res: 18, line: 2, ccut: 3 }, 5: { res: 22, line: 2, ccut: 3 }, 6: { res: 26, line: 3, ccut: 3 }, 7: { res: 30, line: 3, ccut: 3 } }; // Bonus défensifs des monstres par Profondeur : % Résistance, −N dégâts subis par ligne, −N dégâts subis par ligne en critique (en plus)
   const FOE_BONUS_4 = { 1: { at: 8, mhp: 65 }, 2: { at: 12, mhp: 75 }, 3: { at: 8, mhp: 65 }, 4: { at: 7, mhp: 55 }, 5: { at: 6, mhp: 45 }, 6: { at: 5, mhp: 35 } }; // Profondeur 4 (6 = 6 PA et plus)
   const FOE_BONUS_5 = { 1: { at: 9, mhp: 80 }, 2: { at: 14, mhp: 90 }, 3: { at: 10, mhp: 80 }, 4: { at: 9, mhp: 70 }, 5: { at: 8, mhp: 60 }, 6: { at: 7, mhp: 40 } }; // Profondeur 5
   const FOE_BONUS_6 = { 1: { at: 10, mhp: 95 }, 2: { at: 16, mhp: 105 }, 3: { at: 12, mhp: 95 }, 4: { at: 11, mhp: 85 }, 5: { at: 10, mhp: 75 }, 6: { at: 9, mhp: 45 } }; // Profondeur 6
@@ -31442,6 +31481,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
         if (e) run.erosion.player = Math.max(run.erosion.player, e.player || 0);
         if (won) {
           run.cleared.add(id); run.pos = id; run.visited.add(id);
+          if (DEPTH.rooms.get(id).type === 'recalcitrante') run.rolls.set(id, Math.max(0, (run.rolls.get(id) || 1) - 1)); // Salle Récalcitrante : un combat de moins ; à 0, elle devient vide
           const loot = rollLoot(enemies.length, !!fight.boss).lines;
           const bossCharm = fight.boss ? Object.keys(BRELOQUES).find((k) => BRELOQUES[k].bossDrop === fight.boss) : null; // Breloque propre à certains Boss : 60 %, sans version Expert ni Maître
           if (bossCharm && Math.random() < 0.6) { giveItem('charm', bossCharm); loot.push('Breloque ' + BRELOQUES[bossCharm].name); }
@@ -31467,6 +31507,12 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
 
   const ROOM_MONSTERS = { 1: [1, 3], 2: [2, 3], 3: [2, 4], 4: [3, 4], 5: [3, 5], 6: [3, 5], 7: [4, 5] }; // monstres d'un combat de salle vide, par Profondeur (hors Boss)
 
+  const roomFight = () => { const [lo, hi] = ROOM_MONSTERS[DEPTH.def.level] || ROOM_MONSTERS[1]; return { count: lo + Math.floor(Math.random() * (hi - lo + 1)), pool: poolOf(DEPTH.def.level, DEPTH.def.zone) }; }; // combat d'une salle de monstres ordinaire
+  function trapChallenge(id) { // Salle piège : nombre de monstres tiré une fois (et sauvegardé), pour que le combat soit le même après un rechargement
+    if (!run.rolls.has(id)) run.rolls.set(id, roomFight().count);
+    return { id, fight: { count: run.rolls.get(id), pool: poolOf(DEPTH.def.level, DEPTH.def.zone) }, forced: true };
+  }
+
   function move(id) {
     if (!canMove(id)) return;
     let fight = DEPTH.def.fights && DEPTH.def.fights[id];
@@ -31476,6 +31522,16 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
       if (!run.rolls.has(id)) run.rolls.set(id, Math.random() < 0.8 ? (nearStart ? 1 : lo + Math.floor(Math.random() * (hi - lo + 1))) : 0);
       const n = run.rolls.get(id);
       if (n > 0) fight = { count: n, pool: poolOf(DEPTH.def.level, DEPTH.def.zone) };
+    }
+    const rType = DEPTH.rooms.get(id).type;
+    if (!fight && rType === 'recalcitrante') { // Salle Récalcitrante : 2 à 3 combats en tout (tirés une fois), un nouveau à chaque passage, puis la salle est vide
+      if (!run.rolls.has(id)) run.rolls.set(id, 2 + Math.floor(Math.random() * 2));
+      if (run.rolls.get(id) > 0) { challenge = { id, fight: roomFight(), recal: true }; leaving = false; render(); return; }
+    }
+    if (!fight && rType === 'piege' && !run.cleared.has(id)) { // Salle piège : on entre, la salle se referme et le combat est obligatoire
+      run.pos = id; run.visited.add(id); leaving = false;
+      found = null; foundCharm = null; foundSpell = null; foundEq = false; foundCharmEq = false;
+      challenge = trapChallenge(id); render(); return;
     }
     if (fight && !run.cleared.has(id)) { challenge = { id, fight }; leaving = false; render(); return; } // proposé, pas lancé automatiquement
     challenge = null;
@@ -32019,14 +32075,26 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
   const fgLevel = (kind, d) => (kind === 'cube' ? RARITY_STEPS.findIndex((x) => x.r === d.rarity) + 1 : d.master ? 3 : 2);
   const fgKey = (g) => g.kind + ':' + g.id + (g.frag ? ':' + g.next : '');
   /** Une recette par objet améliorable (Cubes puis Breloques). */
-  function forgeRecipes() {
+  function forgeRecipes() { // TOUTES les recettes (Cubes, Breloques, sorts), possédées ou non ; `items` = les exemplaires possédés (vide si aucun)
     const out = [];
-    for (const kind of ['cube', 'charm', 'spell']) for (const g of forgeGroups(kind)) {
-      if (g.next) out.push(g);
-      else if (kind === 'charm' && BRELOQUES[g.id].expert && !BRELOQUES[g.id].master) for (const mid of masterIdsOf(g.id.replace(/\d+$/, ''))) out.push(Object.assign({}, g, { next: mid, cost: MASTER_COST, frag: BRELOQUES[mid].frag, fragNeed: MASTER_FRAGS })); // Maître : une recette par variante
+    const own = (kind, id) => (kind === 'spell' ? (run.spells || []).filter((o) => o.id === id) : run.inv.filter((it) => it.kind === kind && it.id === id));
+    for (const id of Object.keys(CUBES)) { const next = nextItemId('cube', id); if (next) out.push({ kind: 'cube', id, items: own('cube', id), next, cost: forgeCostOf('cube', next) }); }
+    for (const id of Object.keys(BRELOQUES)) {
+      const b = BRELOQUES[id];
+      if (b.master || b.bossDrop) continue;
+      const next = nextItemId('charm', id);
+      if (next) out.push({ kind: 'charm', id, items: own('charm', id), next, cost: FORGE_CHARM_COST });
+      else if (b.expert) for (const mid of masterIdsOf(id.replace(/\d+$/, ''))) out.push({ kind: 'charm', id, items: own('charm', id), next: mid, cost: MASTER_COST, frag: BRELOQUES[mid].frag, fragNeed: MASTER_FRAGS }); // Maître : une recette par variante
     }
-    for (const g of spellMasterGroups()) for (const mid of masterSpellIds(baseSpell(g.id))) out.push(Object.assign({}, g, { next: mid, cost: MASTER_COST, frag: FG.CARDS[mid].masterFrag, fragNeed: MASTER_FRAGS })); // Sorts Maître : une recette par variante
-    return out;
+    const cls = FG.Save.classId('dedale');
+    for (const id of Object.keys(FG.CARDS)) {
+      const c = FG.CARDS[id];
+      if (!c || c.type !== 'spell' || isExpertSpell(id) || isMasterSpell(id) || SPELL_BANNED.has(id) || c.token || c.unplayable || c.kralamourPart || c.archi || c.rayon || c.bossDrop || !FG.classAllows(c, cls)) continue;
+      if (FG.CARDS[id + XS]) out.push({ kind: 'spell', id, items: own('spell', id), next: id + XS, cost: FORGE_SPELL_COST }); // 2 Novice -> Expert
+      const xid = id + XS;
+      if (FG.CARDS[xid]) for (const mid of masterSpellIds(id)) out.push({ kind: 'spell', id: xid, items: own('spell', xid), next: mid, cost: MASTER_COST, frag: FG.CARDS[mid].masterFrag, fragNeed: MASTER_FRAGS }); // Expert -> Maître : une recette par variante
+    }
+    return out.sort((a, b) => (b.items.length >= 2) - (a.items.length >= 2)); // les recettes réalisables d'abord (tri stable)
   }
   /** Les 2 exemplaires consommés : on prend d'abord les non équipés (comme forgeItem). */
   const forgeOn = (kind, it) => (kind === 'spell' ? !!it.on : run.eq[kind].includes(it.uid));
@@ -32140,6 +32208,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
       ...links, ...known.flatMap(roomParts));
 
     const here = DEPTH.rooms.get(run.pos);
+    if (!challenge && isTrapped()) challenge = trapChallenge(here.id); // Salle piège (aussi après un rechargement) : le combat est imposé
     const t = ROOM_TYPES[here.type];
     const leaveBox = leaving ? h('div', { class: 'dd-leave', role: 'alertdialog', 'aria-label': 'Quitter le Dédale' },
       h('b', null, 'Remonter à la surface ?'),
@@ -32163,9 +32232,10 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
         h('button', { class: 'btn primary', type: 'button', onclick: extract }, 'S’extraire (+' + (run.daedalux || 0) + ' Daedalux)'))) : null;
 
     const challengeBox = challenge ? h('div', { class: 'dd-leave', role: 'alertdialog', 'aria-label': 'Combat' },
-      h('b', null, challenge.fight.boss ? 'Un Boss garde la salle. Combattre ?' : challenge.fight.count > 1 ? 'Des monstres bloquent la salle. Combattre ?' : 'Un monstre bloque la salle. Combattre ?'),
+      h('b', null, challenge.forced ? (challenge.fight.count > 1 ? 'C’est un piège ! Des monstres vous bloquent dans la salle : il faut les vaincre.' : 'C’est un piège ! Un monstre vous bloque dans la salle : il faut le vaincre.')
+        : challenge.fight.boss ? 'Un Boss garde la salle. Combattre ?' : challenge.recal ? 'De nouveaux monstres bloquent la salle. Combattre ?' : challenge.fight.count > 1 ? 'Des monstres bloquent la salle. Combattre ?' : 'Un monstre bloque la salle. Combattre ?'),
       h('div', { class: 'confirm-btns' },
-        h('button', { class: 'btn', type: 'button', onclick: () => { challenge = null; render(); } }, 'Reculer'),
+        ...(challenge.forced ? [] : [h('button', { class: 'btn', type: 'button', onclick: () => { challenge = null; render(); } }, 'Reculer')]),
         h('button', { class: 'btn primary', type: 'button', onclick: () => startFight(challenge.id, challenge.fight) }, 'Combattre'))) : null;
 
     const legend = h('details', { class: 'card-box dd-legend', open: legendOpen, ontoggle: (e) => { legendOpen = e.currentTarget.open; } },
@@ -32231,6 +32301,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
     const spells = [];
     for (const id of Object.keys(FG.CARDS)) {
       const c = FG.CARDS[id];
+      if (c && c.type === 'spell' && c.bossDrop && !c.token && !c.unplayable) { spells.push({ id, base: id, tier: 'Boss' }); continue; } // sorts de Boss : sans version Expert ni Maître
       if (!c || c.type !== 'spell' || c.token || c.unplayable || c.kralamourPart || c.archi || c.rayon || SPELL_BANNED.has(id) || !FG.CARDS[id + XS]) continue;
       spells.push({ id: id + XS, base: id, tier: 'Expert' });
       for (const mid of masterSpellIds(id)) spells.push({ id: mid, base: id, tier: 'Maître' });
