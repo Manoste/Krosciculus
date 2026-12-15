@@ -12255,6 +12255,13 @@ html.no-pack-anim .adv-door.ready { animation: none; }
         winsEniripsa: clampInt(rawStats.winsEniripsa, 0, MAX_STAT),
         winsPandawa: clampInt(rawStats.winsPandawa, 0, MAX_STAT),
         winsFeca: clampInt(rawStats.winsFeca, 0, MAX_STAT),
+        clearMines: clampInt(rawStats.clearMines, 0, MAX_STAT), // zone terminée (succès)
+        clearGeoles: clampInt(rawStats.clearGeoles, 0, MAX_STAT), // zone terminée (succès)
+        clearCanopee: clampInt(rawStats.clearCanopee, 0, MAX_STAT), // zone terminée (succès)
+        clearPeurs: clampInt(rawStats.clearPeurs, 0, MAX_STAT), // zone terminée (succès)
+        clearFonderies: clampInt(rawStats.clearFonderies, 0, MAX_STAT), // zone terminée (succès)
+        clearPyramide: clampInt(rawStats.clearPyramide, 0, MAX_STAT), // zone terminée (succès)
+        clearCavernes: clampInt(rawStats.clearCavernes, 0, MAX_STAT), // zone terminée (succès)
       },
       // null = ancienne sauvegarde : les succès déjà remplis sont enregistrés sans annonce
       claimed: Array.isArray(raw.claimed) ? Array.from(new Set(raw.claimed.filter((x) => typeof x === 'string' && x.length <= 40))).slice(0, 200) : [],
@@ -12480,6 +12487,10 @@ html.no-pack-anim .adv-door.ready { animation: none; }
         if (spec.kamas) { // Kamas
           profile.kamas = Math.min(MAX_KAMAS, profile.kamas + spec.kamas);
           lines.push('+' + String(spec.kamas).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + ' Kamas');
+        }
+        if (spec.daedalux) { // Daedalux
+          profile.daedalux = Math.min(MAX_KAMAS, (profile.daedalux || 0) + spec.daedalux);
+          lines.push('+' + String(spec.daedalux).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + ' Daedalux');
         }
         if (spec.kp) { // KP contre l'IA
           profile.rank = applyKp(profile.rank, spec.kp, FG.LEAGUE_RULES.ai).after;
@@ -12800,6 +12811,14 @@ html.no-pack-anim .adv-door.ready { animation: none; }
         profile.daedalux = (profile.daedalux || 0) + gained;
         commit();
         return gained;
+      },
+
+      /** Zone du Dédale terminée (Boss de sa dernière Profondeur vaincu) : compteur des succès de zone. */
+      addZoneClear(zone) {
+        const key = 'clear' + String(zone).charAt(0).toUpperCase() + String(zone).slice(1);
+        if (!['clearMines', 'clearGeoles', 'clearCanopee', 'clearPeurs', 'clearFonderies', 'clearPyramide', 'clearCavernes'].includes(key)) return;
+        profile.stats[key] = Math.min(MAX_STAT, (profile.stats[key] || 0) + 1);
+        commit();
       },
 
       /** Extraction du Dédale : verse les médailles { id: quantité } sur le compte ; renvoie le nombre de médailles créditées. */
@@ -13914,7 +13933,7 @@ html.no-pack-anim .adv-door.ready { animation: none; }
       const p = this.isTeams() ? this.repOf(p0.idx % 2) : p0; // les bonus d'un board sont ceux du joueur qui joue (ou de son équipe)
       const wk = (this.isTeams() ? this.state.players.filter((q) => q.idx % 2 === p0.idx % 2) : [p]); // 2v2 : le Doboulot de chaque joueur de l'équipe réduit le board commun
       const workers = wk.reduce((tt, q) => tt + this.dofusEffects(q, 'workers').reduce((t, e) => t + (q.classId === 'osamodas' ? e.boardOsamodas : e.board), 0), 0); // Doboulot : −2 (−4 Osamodas)
-      return Math.max(workers < 0 ? 1 : 0, (p.totemBlock ? -p.totemBlock.n : 0) + this.baseBoard() + this.boardBonusOf(p) + this.dofusSum(p, 'boardSize') + (p0.cube ? p0.cube.mon || 0 : 0) + (p0.charm ? p0.charm.ensBoard || 0 : 0) + workers + p.board.reduce((t, m) => t + this.equipStat(m, 'board', p), 0));
+      return Math.max(workers < 0 ? 1 : 0, (p.totemBlock ? -p.totemBlock.n : 0) + this.baseBoard() + this.boardBonusOf(p) + this.dofusSum(p, 'boardSize') + (p0.cube ? p0.cube.mon || 0 : 0) + (p0.charm ? p0.charm.ensBoard || 0 : 0) + workers + p.board.reduce((t, m) => t + this.equipStat(m, 'board', p), 0) + (p0.idx === 0 && this.state.extraBoard ? this.state.extraBoard : 0)); // Dédale multijoueur : +5 cases par Joueur au-delà du premier
     }
 
     /** Attaques supplémentaires par tour d'un monstre : équipements + Doboulot (hors boss). */
@@ -25210,6 +25229,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
       ui.casual = true;
       const dm = ui.match, foe = dm.state.players[1];
       dm.state.dedale = true;
+      if (opts.players > 1) dm.state.extraBoard = (opts.players - 1) * 5; // Dédale multijoueur : +5 cases de board par Joueur au-delà du premier
       foe.pa = dm.maxPa(foe); // équipe ennemie : 3 PA par tour dès le premier
       const er = opts.erosion || { player: 0, copies: {} }, p0 = dm.state.players[0];
       { const cnt = {}; for (const id of opts.deck || []) cnt[id] = (cnt[id] || 0) + 1; // un exemplaire du deck = une case { l, r } ; seuls les exemplaires abîmés portent une érosion / des PV perdus
@@ -29628,6 +29648,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
   const rayonOwned = () => ownedOf(FG.rayonIds()); // Rayonnants possédés (hors catalogue normal)
   const dofusRayonOwned = () => ownedOf(FG.rayonIds().filter((id) => FG.CARDS[id].type === 'dofus')); // Dofus Rayonnants possédés
   const archiOwned = () => ownedOf(FG.archiIds()); // Archimonstres possédés (hors catalogue normal)
+  const figCount = () => Object.values(Save.figurines()).filter((n) => n > 0).length; // figurines différentes possédées
   const ACHIEVEMENTS = [
     { id: 'boost100', name: 'Fan de cartes', text: 'Ouvrir 100 Boosters', goal: 100, value: (st) => st.boosters },
     { id: 'boost1000', name: 'Fou des cartes', text: 'Ouvrir 1 000 Boosters', goal: 1000, value: (st) => st.boosters },
@@ -29699,12 +29720,28 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
     { id: 'ineffable', name: 'Collection Ineffable', text: 'Obtenir 1 000 cartes différentes', goal: 1000, value: () => ownedAllCount() },
     { id: 'legend10', name: 'Il était une fois...', text: 'Obtenir 10 cartes Légende', goal: 10, value: () => countOwned((d) => d.type === 'legend') },
     { id: 'fratricide', name: 'Fratricide', text: 'Manger un Gloutovore allié avec un autre Gloutovore allié', goal: 1, value: () => (Save.hasFlag('fratricide') ? 1 : 0) },
+    { id: 'fig1', name: 'Elle ira bien sur mon bureau', text: 'Obtenir sa première figurine', goal: 1, value: () => figCount() },
+    { id: 'fig5', name: 'Pour ma petite déco !', text: 'Obtenir 5 figurines différentes', goal: 5, value: () => figCount() },
+    { id: 'fig11', name: 'Une équipe de foot', text: 'Obtenir 11 figurines différentes', goal: 11, value: () => figCount() },
+    { id: 'fig20', name: 'Plein de petits bonhommes', text: 'Obtenir 20 figurines différentes', goal: 20, value: () => figCount() },
+    { id: 'fig30', name: 'Une classe entière', text: 'Obtenir 30 figurines différentes', goal: 30, value: () => figCount() },
+    { id: 'fig40', name: 'Un véritable Weeb', text: 'Obtenir 40 figurines différentes', goal: 40, value: () => figCount() },
+    { id: 'fig-ombre', name: 'Sans l’Ombre d’un doute', text: 'Obtenir la figurine d’Ombre', goal: 1, value: () => (Save.figurines().ombre > 0 ? 1 : 0) },
+    { id: 'zoneMines', name: 'SOS', text: 'Venir à bout de la zone « Mines Abandonnées »', goal: 10, value: (st) => st.clearMines || 0 },
+    { id: 'zoneGeoles', name: 'Victor Hugo', text: 'Venir à bout de la zone « Geôles Putrides »', goal: 10, value: (st) => st.clearGeoles || 0 },
+    { id: 'zoneCanopee', name: 'Malade imaginaire', text: 'Venir à bout de la zone « Canopée Mycélienne »', goal: 10, value: (st) => st.clearCanopee || 0 },
+    { id: 'zonePeurs', name: 'Chair de poule', text: 'Venir à bout de la zone « Peurs Dévorantes »', goal: 10, value: (st) => st.clearPeurs || 0 },
+    { id: 'zoneFonderies', name: 'Sun Tsu', text: 'Venir à bout de la zone « Fonderies Infernales »', goal: 10, value: (st) => st.clearFonderies || 0 },
+    { id: 'zonePyramide', name: 'Monde à l’envers', text: 'Venir à bout de la zone « Pyramide d’Ombre »', goal: 10, value: (st) => st.clearPyramide || 0 },
+    { id: 'zoneCavernes', name: 'Voyage au centre de la Terre', text: 'Venir à bout de la zone « Cavernes Iridescentes »', goal: 10, value: (st) => st.clearCavernes || 0 },
   ];
 
   /** Récompense de chaque succès, dans l'ordre de la liste ci-dessus. */
   const ACH_REWARDS = {
     boost100: { packs: { standard: 1 } },
     boost1000: { packs: { fortune: 1 } },
+    fig1: { kamas: 100 }, fig5: { kamas: 500 }, fig11: { packs: { krosmaster: 1 } }, fig20: { kamas: 1000 }, fig30: { kamas: 2000 }, fig40: { kamas: 4000 }, 'fig-ombre': { daedalux: 2000 },
+    zoneMines: { daedalux: 500 }, zoneGeoles: { daedalux: 500 }, zoneCanopee: { daedalux: 500 }, zonePeurs: { daedalux: 500 }, zoneFonderies: { daedalux: 500 }, zonePyramide: { daedalux: 500 }, zoneCavernes: { daedalux: 500 },
     cartes50: { random: [{ rarities: ['rare'] }] },
     cartes100: { random: [{ rarities: ['epique'] }] },
     cartes200: { random: [{ rarities: ['legendaire'] }] },
@@ -29871,13 +29908,10 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
   /** Catégories de succès (barre latérale). Un succès absent de ces listes tombe dans « Autres ». */
   const ACH_CATS = [
     { id: 'boosters', label: 'Boosters', emoji: '📦', ids: ['boost100', 'boost1000', 'triple', 'only-monster', 'only-spell', 'only-equipment', 'only-dofus', 'vulbis2', 'vulbis100'] },
-    { id: 'collection', label: 'Collection', emoji: '🗂️', ids: ['cartes50', 'cartes100', 'cartes200', 'cartes500', 'legendaire1', 'mythique1', 'legendaires30', 'mythiques10', 'poches-or', 'mythes-termites', 'ineffable', 'legend10'] },
-    { id: 'dofus', label: 'Dofus', emoji: '🥚', ids: ['dofus-rare', 'primordiaux4', 'primordiaux6', 'dofus30', 'vulbis'] },
-    { id: 'archi', label: 'Archimonstres', emoji: '👹', ids: ['archi1', 'archi10', 'archi30', 'archi100', 'archilegendaire', 'archimythique'] },
-    { id: 'rayon', label: 'Rayonnants', emoji: '✨', ids: ['rayon1', 'rayon10', 'rayon30', 'rayon100', 'dofusrayon1', 'dofusrayon30', 'vulbisrayon'] },
-    { id: 'boss', label: 'Boss', emoji: '💀', ids: ['harebourg', 'lieutenants', 'kralamour', 'exodia', 'donjonologie'] },
-    { id: 'combats', label: 'Combats', emoji: '⚔️', ids: ['ia10', 'ia100', 'ia1000', 'pvp10', 'pvp100', 'pvp1000', 'friendlyfire', 'fratricide', 'faire-carriere', 'bratkmar-bontrat'] },
-    { id: 'classes', label: 'Classes', emoji: '🛡️', ids: ACHIEVEMENTS.filter((a) => /^[a-z]+10$/.test(a.id) && a.text.startsWith('Faire 10 Victoires en')).map((a) => a.id) },
+    { id: 'collection', label: 'Collection', emoji: '🗂️', ids: ['cartes50', 'cartes100', 'cartes200', 'cartes500', 'legendaire1', 'mythique1', 'legendaires30', 'mythiques10', 'poches-or', 'mythes-termites', 'ineffable', 'legend10', 'fig1', 'fig5', 'fig11', 'fig20', 'fig30', 'fig40', 'fig-ombre', 'dofus-rare', 'primordiaux4', 'primordiaux6', 'dofus30', 'vulbis', 'harebourg', 'lieutenants', 'kralamour', 'exodia', 'donjonologie'] },
+    { id: 'prestige', label: 'Prestige', emoji: '👑', ids: ['archi1', 'archi10', 'archi30', 'archi100', 'archilegendaire', 'archimythique', 'rayon1', 'rayon10', 'rayon30', 'rayon100', 'dofusrayon1', 'dofusrayon30', 'vulbisrayon'] },
+    { id: 'combats', label: 'Combats', emoji: '⚔️', ids: ['ia10', 'ia100', 'ia1000', 'pvp10', 'pvp100', 'pvp1000', 'friendlyfire', 'fratricide', 'faire-carriere', 'bratkmar-bontrat'].concat(ACHIEVEMENTS.filter((a) => /^[a-z]+10$/.test(a.id) && a.text.startsWith('Faire 10 Victoires en')).map((a) => a.id)) },
+    { id: 'zones', label: 'Dédale', emoji: '🧭', ids: ['zoneMines', 'zoneGeoles', 'zoneCanopee', 'zonePeurs', 'zoneFonderies', 'zonePyramide', 'zoneCavernes'] },
     { id: 'autres', label: 'Autres', emoji: '🏆', ids: [] },
   ];
   const ACH_CAT_OF = (() => {
@@ -30923,6 +30957,11 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
    * Tout ce qui est relu du stockage est revalidé (identifiants connus, nombres bornés) : une sauvegarde altérée est ignorée. */
   const RUN_KEY = 'krosciculus-dedale-run-v1', RUN_VERSION = 1;
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  /* Multijoueur : 1 à 4 Joueurs. Par Joueur au-delà du 1er : +100 % aux bonus d'AT et de PV des monstres et Boss de la Profondeur (donc ×N), +5 cases de board, +1 monstre par combat. */
+  const PLAYERS_KEY = 'krosciculus-dedale-players-v1';
+  const getPlayers = () => { let n = 1; try { const st = window.localStorage; n = Number(st && st.getItem(PLAYERS_KEY)); } catch (e) { /* ignoré */ } return Number.isFinite(n) ? Math.min(4, Math.max(1, Math.floor(n))) : 1; };
+  const setPlayers = (n) => { try { window.localStorage.setItem(PLAYERS_KEY, String(n)); } catch (e) { /* ignoré */ } };
+  const scaleFoe = (o, k) => { if (!o || k <= 1) return o; const r = {}; for (const [a, b] of Object.entries(o)) r[a] = b && typeof b === 'object' ? scaleFoe(b, k) : (typeof b === 'number' ? Math.round(b * k) : b); return r; };
   const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
   const toInt = (v, min, max) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.floor(n))) : min; };
   const toNum = (v, min, max, dflt) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt; };
@@ -31454,16 +31493,21 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
     const S = FG.Save;
     if (!S.deckStatus('dedale').ok) { FG.toast('Votre Deck Dédale n’est pas valide (20 cartes + 4 Dofus) : corrigez-le dans l’onglet Deck avant de combattre.'); return; }
     const pool = fight.pool.slice(), enemies = [];
-    while (enemies.length < fight.count && pool.length) enemies.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    const np = getPlayers(), extra = np - 1; // Multijoueur : +1 monstre par Joueur au-delà du premier
+    while (enemies.length < fight.count + extra) {
+      if (!pool.length) { if (enemies.length >= fight.count || !fight.pool.length) break; pool.push(...fight.pool); } // pool épuisé : les monstres en plus peuvent se répéter
+      enemies.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    }
     if (fight.boss) enemies.push(fight.boss); // le Boss rejoint les monstres déjà posés
     fighting = true; persistRun(); // combat en cours : le quitter en plein combat termine l'exploration
     FG.Game.start({
       classId: S.classId('dedale'), deck: S.deckIds('dedale').concat(spellsEquipped().map((x) => x.id)), enemies, erosion: run.erosion, // + sorts équipés pendant l'exploration
       cube: buildCube(),
       charm: buildCharm(),
-      foeBonus: FOE_BONUS[DEPTH.def.level] || null,
+      foeBonus: scaleFoe(FOE_BONUS[DEPTH.def.level] || null, np), // Multijoueur : +100 % par Joueur supplémentaire
+      players: np,
       depthLevel: DEPTH.def.level, // Profondeur : dégâts du suffixe Piquant
-      bossStats: FOE_BOSS_BONUS[DEPTH.def.level] || null, // bonus supplémentaires du Boss de la Profondeur
+      bossStats: scaleFoe(FOE_BOSS_BONUS[DEPTH.def.level] || null, np), // bonus supplémentaires du Boss de la Profondeur
       foeDepth: FOE_DEPTH[DEPTH.def.level] || null,
       exitTo: () => {
         challenge = null;
@@ -31483,6 +31527,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
           run.cleared.add(id); run.pos = id; run.visited.add(id);
           if (DEPTH.rooms.get(id).type === 'recalcitrante') run.rolls.set(id, Math.max(0, (run.rolls.get(id) || 1) - 1)); // Salle Récalcitrante : un combat de moins ; à 0, elle devient vide
           const loot = rollLoot(enemies.length, !!fight.boss).lines;
+          if (fight.boss && [1, 3, 5, 7].includes(DEPTH.def.level)) FG.Save.addZoneClear(DEPTH.def.level === 1 ? 'mines' : DEPTH.def.zone || (DEPTH.def.level === 3 ? 'geoles' : DEPTH.def.level === 5 ? 'peurs' : 'pyramide')); // Boss de la dernière Profondeur de la zone : succès de zone
           const bossCharm = fight.boss ? Object.keys(BRELOQUES).find((k) => BRELOQUES[k].bossDrop === fight.boss) : null; // Breloque propre à certains Boss : 60 %, sans version Expert ni Maître
           if (bossCharm && Math.random() < 0.6) { giveItem('charm', bossCharm); loot.push('Breloque ' + BRELOQUES[bossCharm].name); }
           const bossSpell = fight.boss ? Object.keys(FG.CARDS).find((k) => FG.CARDS[k].type === 'spell' && FG.CARDS[k].bossDrop === fight.boss) : null; // Sort propre à certains Boss : 50 %, sans version Expert ni Maître
@@ -32238,6 +32283,11 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
         ...(challenge.forced ? [] : [h('button', { class: 'btn', type: 'button', onclick: () => { challenge = null; render(); } }, 'Reculer')]),
         h('button', { class: 'btn primary', type: 'button', onclick: () => startFight(challenge.id, challenge.fight) }, 'Combattre'))) : null;
 
+    const nPl = getPlayers(), canPick = !fighting && DEPTH.def.level === 1 && run.visited.size <= 1 && run.cleared.size === 0; // choix possible seulement au début de l'exploration
+    const playersBox = h('section', { class: 'card-box dd-players' },
+      h('b', null, 'Joueurs : ' + nPl),
+      h('div', { class: 'confirm-btns' }, ...[1, 2, 3, 4].map((n) => h('button', { class: 'btn' + (n === nPl ? ' primary' : ''), type: 'button', disabled: !canPick, onclick: () => { setPlayers(n); render(); } }, n === 1 ? 'Solo' : n === 2 ? 'Duo' : n === 3 ? 'Trio' : 'À 4'))),
+      h('small', null, (nPl > 1 ? 'Monstres et Boss : bonus d’AT et de PV ×' + nPl + ' · +' + (nPl - 1) * 5 + ' cases de board · +' + (nPl - 1) + ' monstre(s) par combat. ' : 'Chaque Joueur en plus : +100 % aux bonus d’AT et de PV des monstres et Boss, +5 cases de board, +1 monstre par combat. ') + (canPick ? '' : 'Modifiable seulement au début d’une exploration.')));
     const legend = h('details', { class: 'card-box dd-legend', open: legendOpen, ontoggle: (e) => { legendOpen = e.currentTarget.open; } },
       h('summary', null, 'Légende'),
       h('ul', { class: 'dd-legend-list' }, ...LEGEND.map(([label, src]) => h('li', null,
@@ -32282,6 +32332,7 @@ window.FG = window.FG || {}; window.FG.MUSIC = window.FG.MUSIC || {}; window.FG.
         ...(cubeBox ? [cubeBox] : []),
         ...(charmBox ? [charmBox] : []),
         ...(brewBox ? [brewBox] : []),
+        playersBox,
         legend),
       ...(invOpen ? [inventoryDialog()] : []),
       ...(shopOpen ? [shopDialog()] : []),
